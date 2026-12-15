@@ -15,12 +15,12 @@ const DEMO_ACCESS_SLUG = "access-control-demo";
 
 const twButton = [
   "inline-flex items-center justify-center gap-2 rounded-lg",
-  "border border-gray-300 bg-gray-200 px-5 py-2",
-  "text-base font-semibold text-black shadow-md",
-  "transition duration-200 hover:-translate-y-0.5 hover:bg-white",
+  "border border-button-border bg-button-surface px-5 py-2",
+  "text-base font-semibold text-media-black shadow-md",
+  "transition duration-200 hover:-translate-y-0.5 hover:bg-overlay-ink",
   "focus-visible:outline-none focus-visible:ring-2",
-  "focus-visible:ring-white focus-visible:ring-offset-2",
-  "focus-visible:ring-offset-gray-950",
+  "focus-visible:ring-overlay-ink focus-visible:ring-offset-2",
+  "focus-visible:ring-offset-button-offset",
   "motion-reduce:transform-none motion-reduce:transition-none",
 ];
 
@@ -115,7 +115,7 @@ export default component$(() => {
           </button>
 
           {demoAccess.value?.failed && (
-            <p class="text-sm text-red-300">{demoAccess.value.message}</p>
+            <p class="text-error text-sm">{demoAccess.value.message}</p>
           )}
 
           <MessageDialog

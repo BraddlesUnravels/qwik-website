@@ -7,10 +7,9 @@ import { twMerge } from "~/lib/tw-merge";
 
 const twProjectCard = twMerge([
   "project-card group h-full",
-  "flex min-w-0 flex-col rounded-xl p-5",
+  "flex min-w-0 flex-col rounded-[9px] p-5",
   "transition duration-200 ease-out",
-  "motion-safe:hover:-translate-y-1 hover:shadow-xl",
-  "focus-visible:outline-brand-bright",
+  "focus-visible:outline-accent",
   "focus-visible:outline-2 focus-visible:outline-offset-4",
   "motion-reduce:transition-none",
 ]);
@@ -29,7 +28,7 @@ export default component$<CardProps>(({ project, index }) => (
       <Typography
         tone="emerald"
         variant="x-small"
-        class="font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
+        class="text-brand-muted font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
       >
         {String(index + 1).padStart(2, "0")}
       </Typography>
@@ -58,7 +57,7 @@ export default component$<CardProps>(({ project, index }) => (
                 ·
               </span>
             )}
-            <Typography as="span" class="text-ink self-center text-sm">
+            <Typography as="span" class="text-accent self-center text-sm">
               {item}
             </Typography>
           </li>

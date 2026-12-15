@@ -63,7 +63,7 @@ export const ProjectSection = component$<{
   section: SectionData;
   index: number;
 }>(({ section, index }) => (
-  <section class="border-t border-white/10 py-12 first:border-t-0 first:pt-0 sm:py-16">
+  <section class="border-overlay-ink/10 border-t py-12 first:border-t-0 first:pt-0 sm:py-16">
     <div class="mb-7 flex items-baseline gap-4">
       <span class="text-brand font-mono text-xs">
         {String(index + 1).padStart(2, "0")}
@@ -85,7 +85,7 @@ export const ProjectSection = component$<{
         {section.bullets.map((item) => (
           <li
             key={item}
-            class="text-ink-soft rounded-xl border border-white/8 bg-white/3 p-4 text-sm"
+            class="text-ink-soft border-overlay-ink/8 bg-overlay-ink/3 rounded-xl border p-4 text-sm"
           >
             <BulletPoint />
             {item}
@@ -114,7 +114,7 @@ export const ProjectSection = component$<{
 
     {/*  */}
     {section.additionalVideos?.length && (
-      <details class="mt-8 min-w-0 rounded-xl border border-white/10 p-5">
+      <details class="border-overlay-ink/10 mt-8 min-w-0 rounded-xl border p-5">
         <summary class="text-ink cursor-pointer font-semibold">
           More recorded workflows ({section.additionalVideos.length})
         </summary>

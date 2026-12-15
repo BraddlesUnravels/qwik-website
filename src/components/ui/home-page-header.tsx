@@ -16,7 +16,7 @@ export default component$(() => {
         </Typography>
         <Typography as="h1" variant="display" class="mt-4 lg:mt-8 2xl:mt-10">
           <span class="block">I think in business problems.</span>{" "}
-          <span class="mt-4 block text-emerald-400 lg:mt-7">
+          <span class="text-accent mt-4 block lg:mt-7">
             I build in code
             <span
               class={
@@ -33,7 +33,7 @@ export default component$(() => {
               onAnimationEnd$={() => {
                 cursorDone.value = true;
               }}
-              class={`${cursorDone.value ? "opacity-0 transition-opacity duration-600" : "-ml-2 inline-block lg:-ml-3"} cursor-blink top-[0.05em] -mb-1 h-[0.78em] w-[0.42em] bg-emerald-400 opacity-5`}
+              class={`${cursorDone.value ? "opacity-0 transition-opacity duration-600" : "-ml-2 inline-block lg:-ml-3"} cursor-blink bg-accent top-[0.05em] -mb-1 h-[0.78em] w-[0.42em] opacity-5`}
             />
           </span>
         </Typography>
@@ -58,7 +58,7 @@ export default component$(() => {
         reliable, well documented and maintainable software.
       </Typography>
 
-      <section class="mt-4 overflow-hidden border-y border-white/8 py-5 lg:mt-8 2xl:mt-15">
+      <section class="border-overlay-ink/8 mt-4 overflow-hidden border-y py-5 lg:mt-8 2xl:mt-15">
         <div class="mx-auto w-full lg:px-8 2xl:py-5">
           <Typography variant="eyebrow">Technical toolkit</Typography>
           <TechnologyCarousel />

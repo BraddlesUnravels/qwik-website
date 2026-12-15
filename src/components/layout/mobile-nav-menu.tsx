@@ -1,32 +1,39 @@
-import { $, component$, useOnDocument, useSignal } from "@builder.io/qwik";
+import {
+  $,
+  component$,
+  useOnDocument,
+  useOnWindow,
+  useSignal,
+} from "@builder.io/qwik";
 import { Link } from "@builder.io/qwik-city";
 import { LuMenu } from "@qwikest/icons/lucide";
 import { navLinks } from "~/lib/site-link-sets";
 
 const twButtonClasses = [
   "inline-flex min-h-11 min-w-11 items-center",
-  "justify-center rounded-full border border-emerald-500",
-  "p-2 text-zinc-100 hover:border-zinc-500 focus-visible:outline-2",
-  "focus-visible:outline-offset-2 focus-visible:outline-emerald-500",
-  "active:inset-ring-2 active:inset-ring-white/40",
-  "aria-expanded:bg-white/10",
+  "justify-center rounded-md border border-line",
+  "p-2 text-ink hover:border-accent focus-visible:outline-2",
+  "focus-visible:outline-offset-2 focus-visible:outline-accent",
+  "active:inset-ring-2 active:inset-ring-overlay-ink/40",
+  "aria-expanded:bg-overlay-ink/10",
 ].join(" ");
 
 const twMenuClasses = [
   "absolute top-full right-0 z-50 mt-3 w-48 space-y-1",
-  "rounded-xl border border-zinc-800 bg-zinc-950 p-2",
-  "text-sm text-zinc-100 shadow-xl",
+  "rounded-lg border border-line bg-surface p-2",
+  "text-sm text-ink shadow-xl",
 ].join(" ");
 
 const twMenuLinkClasses = [
   "flex min-h-11 items-center justify-between gap-3 rounded-md px-4 py-2",
-  "text-zinc-100 hover:bg-zinc-800 active:bg-white/15",
+  "text-ink hover:bg-surface-raised active:bg-overlay-ink/15",
   "focus-visible:outline-2 focus-visible:outline-offset-2",
-  "focus-visible:outline-emerald-500",
+  "focus-visible:outline-accent",
 ].join(" ");
 
 export default component$(() => {
   const menuOpen = useSignal(false);
+  const menuHadFocus = useSignal(false);
   const menuRef = useSignal<HTMLElement>();
   const buttonRef = useSignal<HTMLElement>();
 
@@ -49,12 +56,30 @@ export default component$(() => {
     }),
   );
 
+  useOnWindow(
+    "resize",
+    $(() => {
+      if (window.innerWidth >= 961 && menuOpen.value) {
+        const hadFocus =
+          menuHadFocus.value || menuRef.value?.contains(document.activeElement);
+        menuOpen.value = false;
+        menuHadFocus.value = false;
+        if (hadFocus) {
+          document.querySelector<HTMLElement>("#desktop-navigation a")?.focus();
+        }
+      }
+    }),
+  );
+
   return (
     <div
       id="mobile-navigation"
       aria-label="Mobile navigation"
       ref={menuRef}
-      class="relative sm:hidden"
+      class="relative min-[961px]:hidden"
+      onFocusIn$={() => {
+        menuHadFocus.value = true;
+      }}
       onKeyDown$={(event) => {
         if (event.key === "Escape" && menuOpen.value) {
           menuOpen.value = false;
@@ -64,6 +89,12 @@ export default component$(() => {
       onFocusOut$={(event, element) => {
         if (!element.contains(event.relatedTarget as Node | null)) {
           menuOpen.value = false;
+          if (window.innerWidth >= 961 && !event.relatedTarget) {
+            document
+              .querySelector<HTMLElement>("#desktop-navigation a")
+              ?.focus();
+          }
+          menuHadFocus.value = false;
         }
       }}
     >

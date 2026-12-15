@@ -61,13 +61,13 @@ const variants: Record<TypographyVariant, string> = {
 };
 
 const tones: Record<TypographyTone, string> = {
-  default: "text-zinc-100",
-  muted: "text-zinc-400",
-  accent: "text-indigo-300",
-  emerald: "text-emerald-400",
-  teal: "text-green-200",
+  default: "text-ink",
+  muted: "text-ink-muted",
+  accent: "text-accent",
+  emerald: "text-brand",
+  teal: "text-accent",
   brand: "text-brand",
-  "brand-bright": "brand-bright",
+  "brand-bright": "text-brand-bright",
   "brand-sec": "text-brand-secondary",
   "brand-sec-bright": "text-brand-secondary-bright",
 };

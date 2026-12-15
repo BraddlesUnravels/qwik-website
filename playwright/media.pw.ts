@@ -94,3 +94,141 @@ test.describe("Project media smoke checks", () => {
     await expect(status.locator("a")).toHaveAttribute("href", source!);
   });
 });
+
+test.describe("Project image viewer", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/projects/autodash");
+  });
+
+  test("should keep actual size disabled while loading and expose the ready state", async ({
+    page,
+  }) => {
+    const fullSizeLink = page
+      .getByRole("link", { name: /^Enlarge image:/ })
+      .first();
+    const fullSrc = await fullSizeLink.getAttribute("href");
+    expect(fullSrc).toBeTruthy();
+    const imageUrl = new URL(fullSrc!, page.url()).href;
+    let requestStarted = false;
+    let releaseRequest: (() => void) | undefined;
+    const heldResponse = new Promise<void>((resolve) => {
+      releaseRequest = resolve;
+    });
+
+    await page.route(
+      (url) => url.href === imageUrl,
+      async (route) => {
+        requestStarted = true;
+        await heldResponse;
+        await route.continue();
+      },
+    );
+
+    try {
+      await page
+        .getByRole("button", { name: /^Enlarge image:/ })
+        .first()
+        .click();
+      const dialog = page.getByRole("dialog");
+      const actualSize = dialog.getByRole("button", {
+        name: /^(Actual size|Fit)$/,
+      });
+
+      await expect.poll(() => requestStarted).toBe(true);
+      await expect(dialog.getByRole("status")).toHaveText("Loading image…");
+      await expect(actualSize).toBeDisabled();
+
+      releaseRequest?.();
+      await expect(dialog.getByRole("status")).toHaveCount(0);
+      await expect(actualSize).toBeEnabled();
+      await actualSize.click();
+      await expect(actualSize).toHaveAttribute("aria-pressed", "true");
+      await expect(actualSize).toHaveText("Fit");
+
+      const imageArea = dialog.getByRole("region", {
+        name: "Image area. At actual size, scroll to explore the image.",
+      });
+      const overflow = await imageArea.evaluate((element) => ({
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+      }));
+      expect(overflow.scrollWidth).toBeGreaterThan(overflow.clientWidth);
+    } finally {
+      releaseRequest?.();
+    }
+  });
+
+  test("should show an image error and retry successfully", async ({
+    page,
+  }) => {
+    const fullSizeLink = page
+      .getByRole("link", { name: /^Enlarge image:/ })
+      .first();
+    const fullSrc = await fullSizeLink.getAttribute("href");
+    expect(fullSrc).toBeTruthy();
+    const imageUrl = new URL(fullSrc!, page.url()).href;
+    let attempts = 0;
+
+    await page.route(
+      (url) => url.href === imageUrl,
+      async (route) => {
+        attempts += 1;
+        if (attempts === 1) {
+          await route.abort();
+          return;
+        }
+
+        await route.continue();
+      },
+    );
+
+    await page
+      .getByRole("button", { name: /^Enlarge image:/ })
+      .first()
+      .click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("alert")).toBeVisible();
+    await expect(
+      dialog.getByRole("button", { name: "Try again" }),
+    ).toBeEnabled();
+    await expect(
+      dialog.getByRole("button", { name: "Actual size" }),
+    ).toBeDisabled();
+
+    await dialog.getByRole("button", { name: "Try again" }).click();
+    await expect.poll(() => attempts).toBe(2);
+    await expect(
+      dialog.getByRole("button", { name: "Actual size" }),
+    ).toBeEnabled();
+    await expect(dialog.getByRole("alert")).toHaveCount(0);
+  });
+
+  test("should let keyboard users scroll an overflowing image caption", async ({
+    page,
+  }) => {
+    await page
+      .getByRole("button", { name: /^Enlarge image:/ })
+      .first()
+      .click();
+    const dialog = page.getByRole("dialog");
+    const caption = dialog.locator('footer[aria-label="Image caption"]');
+
+    await caption.evaluate((element) => {
+      element.textContent = "Extended caption text. ".repeat(120);
+    });
+    await expect
+      .poll(() =>
+        caption.evaluate(
+          (element) => element.scrollHeight > element.clientHeight,
+        ),
+      )
+      .toBe(true);
+
+    await caption.focus();
+    await page.keyboard.press("PageDown");
+    await expect
+      .poll(() => caption.evaluate((element) => element.scrollTop))
+      .toBeGreaterThan(0);
+  });
+});

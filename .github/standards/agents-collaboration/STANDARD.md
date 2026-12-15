@@ -9,6 +9,11 @@ Declare mode in brief. Coordinator: planning/implementation; Research Lead: rese
 - Implementation: inspect baseline, brief, guidance and relevant records; edit assigned scope/worktree only. Preserve other work; agree shared contract/single editor through Coordinator. Exact-candidate review required; Coordinator owns integration/full CI.
 - Research: source and active branches read-only; authorised disposable experiments with synthetic data only. No production edits, live writes, persistent migrations, deployment or credential exposure. Return evidence, not implementation approval. Selective independent research verification, not mandatory implementation iteration.
 
+### Shared resources and execution evidence
+
+- Participants declare required producer outputs and genuinely exclusive resources; do not hold an idle resource while waiting on other work. Report actual run/holder state, completion or failure, and release/cleanup status. Follow lead scheduling decisions within assigned ownership.
+- Use the repository/assignment-pinned toolchain and commands. Verify the actual executable/version in the executing environment; report material mismatches, command, outcome, candidate revision and necessary setup in evidence. A result from an unverified or incompatible required environment is not acceptance evidence. Do not modify global toolchain configuration without authority.
+
 ## 2. Communication and records
 
 Report only actionable deltas. No compulsory tables, empty sections, repeated brief/history, ceremonial updates or full successful logs. Expand for blockers, uncertainty, decisions and risks; never omit decisive evidence. Attribute observed vs reported vs inferred results. Persist material changes once; message their record reference, ID, changed result/revision and next action if needed.

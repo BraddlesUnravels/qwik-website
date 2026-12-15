@@ -8,7 +8,7 @@ const fallback = [{ label: "View all projects", href: "/#selected-projects" }];
 export const ProjectRelatedLinks = component$<{
   links: Project["related"];
 }>(({ links }) => (
-  <footer class="bg-canvas-soft/70 border-t border-white/8">
+  <footer class="bg-canvas-soft/70 border-overlay-ink/8 border-t">
     <div class="mx-auto w-full px-5 py-16 sm:px-8 lg:px-10">
       <Typography
         as="p"
@@ -22,7 +22,7 @@ export const ProjectRelatedLinks = component$<{
           <a
             key={link.href}
             href={link.href}
-            class="text-ink hover:border-brand/50 hover:bg-brand/10 flex flex-row items-center rounded-full border border-white/10 bg-white/4 px-5 py-3 text-sm font-semibold transition"
+            class="text-ink hover:border-brand/50 hover:bg-brand/10 border-overlay-ink/10 bg-overlay-ink/4 flex flex-row items-center rounded-full border px-5 py-3 text-sm font-semibold transition"
           >
             {link.label} <LuArrowUpRight class="ml-2" />
           </a>

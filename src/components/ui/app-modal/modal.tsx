@@ -10,19 +10,19 @@ type AppModalProps = {
 
 export const modalButtonClass = [
   "inline-flex min-h-11 min-w-11 items-center justify-center",
-  "cursor-pointer rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2",
-  "text-sm font-medium text-zinc-100",
-  "hover:border-zinc-500 hover:bg-zinc-800",
+  "cursor-pointer rounded-lg border border-line bg-surface px-3 py-2",
+  "text-sm font-medium text-ink",
+  "hover:border-accent hover:bg-surface-raised",
   "focus-visible:outline-2 focus-visible:outline-offset-2",
-  "focus-visible:outline-emerald-400",
+  "focus-visible:outline-accent",
   "disabled:cursor-default disabled:opacity-50",
 ].join(" ");
 
 const panelClass = [
   "fixed inset-0 m-auto hidden min-h-0 min-w-0 overflow-hidden p-0",
   "open:grid grid-rows-[auto_minmax(0,1fr)_auto]",
-  "border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-2xl",
-  "backdrop:bg-black/85",
+  "border border-line bg-canvas text-ink shadow-2xl",
+  "backdrop:bg-media-black/85",
 ].join(" ");
 
 const imagePanelClass = [

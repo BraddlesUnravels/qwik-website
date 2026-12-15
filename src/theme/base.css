@@ -12,6 +12,13 @@
   body {
     font-family: var(--font-sans);
     min-width: 20rem;
+    background:
+      radial-gradient(
+        ellipse at 92% 0%,
+        var(--color-canvas-glow) 0,
+        transparent 700px
+      ),
+      var(--color-canvas);
   }
 
   ::selection {
@@ -20,7 +27,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-bright);
+    outline: 2px solid var(--color-accent);
     outline-offset: 4px;
   }
 }

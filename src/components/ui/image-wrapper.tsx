@@ -43,7 +43,7 @@ export const ImageWrapper = component$<ImageWrapperProps>(
               style={{
                 aspectRatio: `${image.w} / ${image.h}`,
               }}
-              class="project-image bg-canvas-soft block h-auto w-full max-w-full rounded-xl border border-white/10"
+              class="project-image bg-canvas-soft border-overlay-ink/10 block h-auto w-full max-w-full rounded-xl border"
             />
           </a>
         </div>
@@ -57,7 +57,7 @@ export const ImageWrapper = component$<ImageWrapperProps>(
             aria-haspopup="dialog"
             aria-label={`Enlarge image: ${image.alt}`}
             onClick$={openImage}
-            class="text-ink-soft min-h-11 cursor-pointer whitespace-nowrap underline decoration-white/25 underline-offset-4 hover:decoration-current"
+            class="text-ink-soft decoration-overlay-ink/25 min-h-11 cursor-pointer whitespace-nowrap underline underline-offset-4 hover:decoration-current"
           >
             View full size
           </button>
@@ -86,7 +86,7 @@ export const ImageWrapper = component$<ImageWrapperProps>(
             aspectRatio: `${image.w} / ${image.h}`,
             width: `min(100%, ${(image.w / image.h) * 32}rem)`,
           }}
-          class="project-image bg-canvas-soft block h-auto max-w-full rounded-xl border border-white/10"
+          class="project-image bg-canvas-soft block h-auto max-w-full rounded-xl border border-overlay-ink/10"
         />
       </div>
 
@@ -96,7 +96,7 @@ export const ImageWrapper = component$<ImageWrapperProps>(
           href={image.src}
           target="_blank"
           rel="noreferrer"
-          class="text-ink-soft whitespace-nowrap underline decoration-white/25 underline-offset-4 hover:decoration-current"
+          class="text-ink-soft whitespace-nowrap underline decoration-overlay-ink/25 underline-offset-4 hover:decoration-current"
           aria-label={`View full-size image: ${image.alt} (opens in a new tab)`}
         >
           View full size <span>↗</span>
