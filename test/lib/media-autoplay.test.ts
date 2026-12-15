@@ -13,7 +13,7 @@ afterEach(async () => {
 });
 
 describe("Autoplay eligibility and ownership", () => {
-  it("sets both rates on connection without starting or muting a manual video", async () => {
+  it("should set both rates on connection without starting or muting a manual video", async () => {
     const { video, observer } = env.connect();
     await env.flush();
     expect([video.defaultPlaybackRate, video.playbackRate]).toEqual([2, 2]);
@@ -41,19 +41,19 @@ describe("Autoplay eligibility and ownership", () => {
     expect(video.starts).toEqual([{ current: 2, default: 2, muted: true }]);
     expect(video.paused).toBe(false);
   });
-  it("does not trust a positive ratio when isIntersecting is false", async () => {
+  it("should not trust a positive ratio when isIntersecting is false", async () => {
     const { video } = env.connect();
     env.visible(1, 0, false);
     await env.flush();
     expect(video.play).not.toHaveBeenCalled();
   });
-  it("does not issue concurrent play requests for repeated observer notifications", async () => {
+  it("should not issue concurrent play requests for repeated observer notifications", async () => {
     const { video } = env.connect();
     for (let n = 0; n < 10; n++) env.visible(1);
     await env.flush();
     expect(video.play).toHaveBeenCalledTimes(1);
   });
-  it("pauses automatic playback below the threshold and resumes at 2x", async () => {
+  it("should pause automatic playback below the threshold and resumes at 2x", async () => {
     const { video } = env.connect();
     env.visible(1);
     await env.flush();
@@ -66,7 +66,7 @@ describe("Autoplay eligibility and ownership", () => {
     expect(video.play).toHaveBeenCalledTimes(2);
     expect(video.starts[1]).toEqual({ current: 2, default: 2, muted: true });
   });
-  it("preserves a deliberate pause across scrolling and preference changes", async () => {
+  it("should preserve a deliberate pause across scrolling and preference changes", async () => {
     const { video } = env.connect();
     env.visible(1);
     await env.flush();
@@ -80,7 +80,7 @@ describe("Autoplay eligibility and ownership", () => {
     expect(video.play).toHaveBeenCalledTimes(1);
     expect(video.paused).toBe(true);
   });
-  it("does not seize ownership of a video already playing when connected", async () => {
+  it("should not seize ownership of a video already playing when connected", async () => {
     const video = env.createVideo();
     video.paused = false;
     env.connect(video);
@@ -92,7 +92,7 @@ describe("Autoplay eligibility and ownership", () => {
     expect(video.muted).toBe(false);
     expect(video.playbackRate).toBe(2);
   });
-  it("does not restart a completed non-looping video", async () => {
+  it("should not restart a completed non-looping video", async () => {
     const { video } = env.connect();
     env.visible(1);
     await env.flush();
@@ -151,7 +151,7 @@ describe("Motion, data and page visibility", () => {
       expect(video.playbackRate).toBe(2);
     },
   );
-  it("works when navigator.connection is absent", async () => {
+  it("should work when navigator.connection is absent", async () => {
     env.dispose();
     env = mediaEnvironment({ connection: false });
     const { video } = env.connect();
@@ -177,7 +177,7 @@ describe("Rate enforcement and cleanup", () => {
     await env.flush();
     expect([video.defaultPlaybackRate, video.playbackRate]).toEqual([2, 2]);
   });
-  it("settles ratechange events without repeatedly rewriting properties", async () => {
+  it("should settle ratechange events without repeatedly rewriting properties", async () => {
     const { video } = env.connect();
     await env.flush();
     expect(video.writes).toEqual({ current: 1, default: 1 });
@@ -187,7 +187,7 @@ describe("Rate enforcement and cleanup", () => {
     await env.flush();
     expect(video.writes).toEqual({ current: 3, default: 1 });
   });
-  it("removes every event listener and ignores stale observer callbacks", async () => {
+  it("should remove every event listener and ignore stale observer callbacks", async () => {
     const { video, disconnect, observer } = env.connect();
     await env.flush();
     disconnect();
@@ -216,7 +216,7 @@ describe("Rate enforcement and cleanup", () => {
     expect(video.play).not.toHaveBeenCalled();
     expect([video.defaultPlaybackRate, video.playbackRate]).toEqual([1, 1]);
   });
-  it("pauses only automatically owned playback on disconnect", async () => {
+  it("should pause only automatically owned playback on disconnect", async () => {
     const { video, disconnect } = env.connect();
     env.visible(1);
     await env.flush();
@@ -225,7 +225,7 @@ describe("Rate enforcement and cleanup", () => {
     expect(video.paused).toBe(true);
     expect(video.pause).toHaveBeenCalledTimes(1);
   });
-  it("leaves deliberate playback running on disconnect", async () => {
+  it("should leave deliberate playback running on disconnect", async () => {
     const { video, disconnect } = env.connect();
     video.play();
     await env.flush();
@@ -234,7 +234,7 @@ describe("Rate enforcement and cleanup", () => {
     expect(video.pause).not.toHaveBeenCalled();
     expect(video.paused).toBe(false);
   });
-  it("keeps two players' visibility, ownership and cleanup independent", async () => {
+  it("should keep two players' visibility, ownership and cleanup independent", async () => {
     const first = env.connect();
     const second = env.connect();
     env.visible(1, 0);
@@ -256,7 +256,7 @@ describe("Rate enforcement and cleanup", () => {
 });
 
 describe("Pending, rejected and interrupted play requests", () => {
-  it("does not automatically retry a rejected request on every scroll", async () => {
+  it("should not automatically retry a rejected request on every scroll", async () => {
     const { video } = env.connect();
     video.play.mockRejectedValueOnce(
       new DOMException("Blocked", "NotAllowedError"),
@@ -276,7 +276,7 @@ describe("Pending, rejected and interrupted play requests", () => {
     expect(video.pause).not.toHaveBeenCalled();
     expect(video.paused).toBe(false);
   });
-  it("restores rates and mute after resource initialization changes them", async () => {
+  it("should restore rates and mute after resource initialization changes them", async () => {
     const { video } = env.connect();
     const pending = deferred();
     video.play.mockImplementationOnce(() => {
@@ -318,7 +318,7 @@ describe("Pending, rejected and interrupted play requests", () => {
       expect(video.playbackRate).toBe(2);
     },
   );
-  it("does not resume when the viewer pauses before a pending play resolves", async () => {
+  it("should not resume when the viewer pauses before a pending play resolves", async () => {
     const { video } = env.connect();
     const pending = deferred();
     video.play.mockImplementationOnce(() => {

@@ -1,7 +1,7 @@
 import { component$ } from "@builder.io/qwik";
 import { Link } from "@builder.io/qwik-city";
 import { navLinks } from "~/lib/site-link-sets";
-import { GitHubNavButton } from "~/components/ui/github-repo-button";
+import { GitHubNavButton } from "~/components/ui/button/github-nav-button";
 
 const linkClass =
   "inline-flex min-h-11 items-center gap-1 text-ink-nav hover:text-accent";

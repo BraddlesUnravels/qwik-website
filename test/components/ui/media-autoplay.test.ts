@@ -106,7 +106,7 @@ describe("Autoplay preferences and ownership", () => {
     expect(video.paused).toBe(false);
   });
 
-  it("shoukld respond to live preference changes", async () => {
+  it("should respond to live preference changes", async () => {
     visible();
     await settle();
     motion.matches = true;

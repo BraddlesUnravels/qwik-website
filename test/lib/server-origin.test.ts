@@ -22,7 +22,7 @@ describe("lib/server-origin", () => {
     expect(getServerOrigin(new Request(`${origin}/`))).toBe(origin);
   });
 
-  it("keeps the apex and www origins distinct for same-origin CSRF checks", () => {
+  it("should keep the apex and www origins distinct for same-origin CSRF checks", () => {
     const request = new Request("http://braddlesunravels.online/", {
       method: "POST",
       headers: { Origin: "https://www.braddlesunravels.online" },
@@ -41,7 +41,7 @@ describe("lib/server-origin", () => {
     expect(getServerOrigin(new Request(`${origin}/health`))).toBe(origin);
   });
 
-  it("does not trust Origin or forwarded headers to select the server origin", () => {
+  it("should not trust Origin or forwarded headers to select the server origin", () => {
     const request = new Request("http://braddlesunravels.online/", {
       method: "POST",
       headers: {
@@ -54,7 +54,7 @@ describe("lib/server-origin", () => {
     expect(getServerOrigin(request)).toBe("https://braddlesunravels.online");
   });
 
-  it("normalizes the actual POST URL without changing its body or Origin", async () => {
+  it("should normalize the actual POST URL without changing its body or Origin", async () => {
     const request = new Request(
       "http://braddlesunravels.online/work/access-control-demo/?qaction=test",
       {
@@ -80,7 +80,7 @@ describe("lib/server-origin", () => {
     expect(await normalized.text()).toBe("field=value");
   });
 
-  it("preserves the original request for unlisted hosts and existing HTTPS", () => {
+  it("should preserve the original request for unlisted hosts and existing HTTPS", () => {
     for (const url of [
       "http://localhost:3000/health",
       "https://braddlesunravels.online/",

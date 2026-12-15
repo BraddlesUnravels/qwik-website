@@ -1,14 +1,26 @@
 # Tasks — portfolio button system
 
-All tasks pending. Do not import the business website's already implemented files wholesale. Start after 001 and 002.
+All implementation tasks pending. Do not import the business website's already implemented files wholesale. Start after 001 and 002.
 
-- [ ] T001 Reconcile control inventory against live post-002 checkout; record types, native roots, callers, accessible names, hrefs, state owners, existing focus/target size and exclusions. Record screenshots and focused baseline.
-- [ ] T002 Define distinct dedicated files/contracts for compatible reused types; preserve separate native interactive semantics, optional icon/text behavior and named icon-only. No generic variants or speculative absent controls.
-- [ ] T003 Add/adjust focused rendering and authoring contract tests for dedicated types (native roots, props, icon/text/name, href, type, disabled, attributes; empty input rejected); test behavior not complete class strings or marketing labels.
-- [ ] T004 Implement B/L bordered home anchor and dedicated borderless Selected work link. Keep existing home and selected-work destinations and names. No new header CTA.
-- [ ] T005 Restyle and reconcile repo/nav/related/not-found/supporting controls with reference palette; separate GitHub repo and nav button files as distinct types. Retain ordinary links and one-offs in their owner unless genuine compatible reuse.
-- [ ] T006 Restyle mobile floating View projects, back-to-top, menu utility and image enlarge/disclosure controls; hide View projects at >=1024, preserve existing mobile visibility and scroll condition, focus and safe-area. Preserve native demo form states and supporting treatment; no new hero pair.
-- [ ] T007 Update existing focused browser checks for mobile work action, 1023/1024 transition, desktop Projects nav, keyboard/no focus when hidden, pointer/touch. Extend only where actual behavior requires; verify no-script real hrefs, fake demo 302 and isolated 503, native playback/fallback, image/modal unchanged.
-- [ ] T008 Reconcile every live control occurrence; verify reused owners and exclusions, no nested interactives/generic Button. Audit no modal-button/tab changes or unrelated runtime/content/font edits in 003 diff.
-- [ ] T009 Verify exact palette/contrast, target sizes and focus, hover/active/disabled/error where applicable; 320,375/390,768,960/961,1023/1024,1440; no clipped labels or overlap. Capture before/after screenshots and focused suite outcomes.
-- [ ] T010 Record SC-to-evidence and unresolved blockers, integrate all three phases; independent review, delta fixes and integrated CI per root runbook. Stop for owner launch decision.
+- [x] T001 Reconciled live controls in source; dedicated ownership is limited to the existing home mark, selected-work link, GitHub repo/nav, related/supporting links and floating/back-to-top utilities.
+- [x] T002 Added fixed dedicated files/contracts for the reused types; separate repo/nav, home, selected-work and supporting owners; no generic variant component or absent controls.
+- [x] T003 Added focused Vitest coverage for home mark, selected-work, repo/nav and supporting anchor native roots and attributes.
+- [x] T004 Implemented B/L home anchor and dedicated borderless Selected work link with existing destinations and names.
+- [x] T005 Restyled repo/nav/related/not-found supporting controls and preserved ordinary utility owners.
+- [x] T006 Restyled and reconciled mobile floating View projects, back-to-top and supporting utility treatments; View projects and back-to-top are mobile-only with no desktop focus.
+- [x] T007 Added browser coverage for mobile View projects, 1024 transition and the 960/961 navigation boundary; existing project/media/demo suites pass unchanged behavior.
+- [x] T008 Reconciled live component occurrences and confirmed modal/tab implementations have no 003 diff.
+- [x] T009 Verified overflow and navigation breakpoints at 320,375/390,768,960/961,1023/1024,1440 in Playwright. The owner reviewed and accepted the live visual result on 2026-12-16; no exact reference screenshot remains necessary for local acceptance.
+- [x] T010 Canonical `bun run ci` passes on the candidate worktree; code-review found no actionable defects. Candidate based on HEAD `80ccbf701154c65d73daa32a9fcb27d01840d1d8` with the uncommitted feature candidate. No deployment or release performed.
+
+## Verification and owner sign-off
+
+- **Candidate:** `80ccbf701154c65d73daa32a9fcb27d01840d1d8` plus the local 003 worktree.
+- **Focused unit evidence:** `bun run test.unit test/components/ui/action-ownership.test.tsx` passed with 5 tests.
+- **Type evidence:** `bun run build.types` passed.
+- **Browser evidence:** `bun run test.e2e playwright/home.pw.ts` passed with 6 tests, including mobile/desktop floating visibility, 320–1440px overflow, and 960/961 navigation.
+- **Full CI:** `bun run ci` passed: formatting, lint, typecheck, build, 203 unit tests and 34 Playwright tests.
+- **Code review:** exact candidate implementation reviewed with no actionable findings.
+- **Owner acceptance:** on 2026-12-16 the owner reported the implementation was satisfactory and authorised owner-acceptable completion and sign-off of Spec 003.
+- **Scope:** modal controls and diagram tabs remain unchanged; no business-only copy or absent controls were introduced.
+- **Authority limits:** sign-off completes local implementation and acceptance; commit, push, merge, publication, release and deployment remain separately authorised.

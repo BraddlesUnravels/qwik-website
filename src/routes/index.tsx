@@ -3,7 +3,7 @@ import PageHeader from "~/components/ui/home-page-header";
 import ProjectList from "~/components/ui/project-display/project-list";
 import { Typography } from "~/components/ui/typography";
 import { createSeoHead } from "~/lib/seo";
-import { ViewProjectsButton } from "~/components/ui/view-projects-button";
+import { ViewProjectsButton } from "~/components/ui/button/view-projects-button";
 
 export default component$(() => {
   return (

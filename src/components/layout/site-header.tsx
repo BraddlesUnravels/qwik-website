@@ -1,12 +1,8 @@
 import { component$ } from "@builder.io/qwik";
-import { Link } from "@builder.io/qwik-city";
+import { HomeMark } from "../ui/button/home-mark";
 import { ContentContainer } from "../ui/container";
 import DesktopNavMenu from "./desktop-nav-menu";
 import MobileNavMenu from "./mobile-nav-menu";
-import { twMerge } from "~/lib/tw-merge";
-
-const linkClass =
-  "text-brand inline-flex min-h-11 min-w-11 items-center font-semibold tracking-tight transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default component$(() => {
   return (
@@ -16,9 +12,7 @@ export default component$(() => {
     >
       <ContentContainer>
         <div class="flex min-h-20 items-center justify-between gap-6">
-          <Link href="/" class={twMerge(linkClass)}>
-            BL
-          </Link>
+          <HomeMark />
 
           <DesktopNavMenu />
 

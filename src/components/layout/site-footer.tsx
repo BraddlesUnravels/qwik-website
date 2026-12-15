@@ -48,7 +48,8 @@ export default component$(() => {
                   <a
                     href={link.href}
                     target="_blank"
-                    class="text-footer-muted hover:text-footer-ink flex flex-row items-center"
+                    rel="noopener noreferrer"
+                    class="text-footer-muted hover:text-footer-ink focus-visible:outline-accent flex min-h-11 flex-row items-center focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <link.icon class="h-5 w-5" />
                     <span class="ml-2">{link.label}</span>

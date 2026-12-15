@@ -1,7 +1,7 @@
 import { expect, test } from "./support/test";
 
 test.describe("Project pages", () => {
-  test("opens the live demo with its configured access code", async ({
+  test("should open the live demo with its configured access code", async ({
     page,
   }) => {
     let status: number | undefined;

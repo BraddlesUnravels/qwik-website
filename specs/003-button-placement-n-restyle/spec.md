@@ -1,7 +1,7 @@
 # Feature Specification: Button placement and restyle — portfolio
 
 **Target**: `qwik-website`
-**Status**: Ready for implementation after 001 and 002; NOT STARTED / NOT VERIFIED.
+**Status**: Owner accepted and locally complete; implementation and verification signed off on 2026-12-16.
 **Input**: The approved business-site button system, adapted to the actual portfolio controls. Its primary consultation/telephone and dual hero CTAs, gallery selector and exhibit tabs are absent from the supplied portfolio. Do not introduce these features or their copy.
 
 ## User scenarios

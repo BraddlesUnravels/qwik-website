@@ -57,7 +57,7 @@ export const ImageWrapper = component$<ImageWrapperProps>(
             aria-haspopup="dialog"
             aria-label={`Enlarge image: ${image.alt}`}
             onClick$={openImage}
-            class="text-ink-soft decoration-overlay-ink/25 min-h-11 cursor-pointer whitespace-nowrap underline underline-offset-4 hover:decoration-current"
+            class="text-ink-soft decoration-line-action hover:text-accent hover:decoration-accent focus-visible:outline-accent min-h-11 cursor-pointer whitespace-nowrap underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             View full size
           </button>
