@@ -349,9 +349,9 @@ this constitution; no procedural shortcut waives a real requirement.
 
 ### Ratification history
 
-| Version | Date | Status and purpose |
-| --- | --- | --- |
-| 1.0.0 | 2026-12-15 | Owner-ratified initial portfolio constitution, replacing the incorrectly copied constitution for the separate business website. |
+| Version | Date       | Status and purpose                                                                                                              |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0.0   | 2026-12-15 | Owner-ratified initial portfolio constitution, replacing the incorrectly copied constitution for the separate business website. |
 
 The owner explicitly approved ratification of this corrected portfolio
 constitution as version 1.0.0 on 2026-12-15. The separate business-website

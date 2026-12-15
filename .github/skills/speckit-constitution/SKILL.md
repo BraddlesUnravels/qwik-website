@@ -117,4 +117,3 @@ Write only `.specify/memory/constitution.md`; do not create or modify template s
 ## Post-Execution Checks
 
 After finishing the actual authorised work of this stage and before reporting its completion, apply the [shared hook procedure](../speckit-implement/references/hooks.md) to `after_constitution`. Mandatory unresolved hooks keep the affected gate pending; optional hooks need no additional approval prompt.
-

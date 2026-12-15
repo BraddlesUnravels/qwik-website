@@ -202,4 +202,3 @@ Append to the **end** of `tasks.md`, per the append contract:
 ### 9. Check for extension hooks
 
 After finishing the actual authorised work of this stage and before reporting its completion, apply the [shared hook procedure](../speckit-implement/references/hooks.md) to `after_converge`. Mandatory unresolved hooks keep the affected gate pending; optional hooks need no additional approval prompt.
-
