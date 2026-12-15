@@ -195,7 +195,7 @@ export default {
   related: [
     {
       label: "LeaseTrack customer portal",
-      href: "/projects/customer-finance-portal/",
+      href: "/projects/autodash/",
     },
   ],
 } satisfies Project;

@@ -116,12 +116,26 @@ export const TechnologyCarousel = component$(() => {
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .carousel-stage {
+        height: auto;
+      }
+
       .carousel-list {
+        position: static;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        padding-right: 0;
         animation: none;
         transform: none;
       }
 
       .carousel-list--duplicate {
+        display: none;
+      }
+
+      #carousel-left-fade, #carousel-right-fade {
         display: none;
       }
     }
@@ -135,13 +149,13 @@ export const TechnologyCarousel = component$(() => {
       <div
         id="carousel-left-fade"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 left-0 z-10 w-30 bg-linear-to-r from-[#070a10bb] to-transparent"
+        class="from-carousel-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-30 bg-linear-to-r to-transparent"
       />
 
       <div
         id="carousel-right-fade"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 right-0 z-10 w-30 bg-linear-to-l from-[#070a10bb] to-transparent"
+        class="from-carousel-fade pointer-events-none absolute inset-y-0 right-0 z-10 w-30 bg-linear-to-l to-transparent"
       />
 
       <div class="carousel-stage">
@@ -170,7 +184,7 @@ export const TechnologyCarousel = component$(() => {
                   class="block h-12 w-12 object-contain opacity-60 grayscale transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                 />
 
-                <span class="w-full text-center text-xs whitespace-nowrap text-slate-400 transition-colors group-hover:text-white">
+                <span class="text-carousel-ink group-hover:text-overlay-ink w-full text-center text-xs whitespace-nowrap transition-colors">
                   {technology.name}
                 </span>
               </div>

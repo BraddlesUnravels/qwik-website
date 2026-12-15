@@ -23,6 +23,65 @@ test.describe("Project pages", () => {
     expect(location).toBe("https://demo.example.test/?code=test-code");
   });
 
+  test("should keep the native submit unchanged while its request is held", async ({
+    page,
+  }) => {
+    let requestStarted = false;
+    let isNavigationRequest = false;
+    let requestFrameName = "";
+    let releaseRequest: (() => void) | undefined;
+    const heldResponse = new Promise<void>((resolve) => {
+      releaseRequest = resolve;
+    });
+
+    await page.route(
+      "**/projects/access-control-demo?qaction=*",
+      async (route) => {
+        requestStarted = true;
+        isNavigationRequest = route.request().isNavigationRequest();
+        requestFrameName = route.request().frame().name();
+        await heldResponse;
+        await route.fulfill({
+          status: 200,
+          contentType: "text/html",
+          body: "<!doctype html><title>Submission complete</title><body>Submission complete</body>",
+        });
+      },
+    );
+    await page.goto("/projects/access-control-demo");
+    await page.evaluate(() => {
+      const target = document.createElement("iframe");
+      target.name = "held-demo-submission";
+      target.title = "Held submission response";
+      target.hidden = true;
+      document.body.append(target);
+
+      const form = document.querySelector<HTMLFormElement>("#demo-access");
+      if (!form) throw new Error("The demo form was not rendered.");
+      form.target = target.name;
+    });
+    const submit = page.getByRole("button", { name: "Try demo" });
+    await expect(submit).toContainText("Try the live demo");
+    await expect(submit).toBeEnabled();
+    const submission = submit.click();
+
+    try {
+      await expect.poll(() => requestStarted).toBe(true);
+      expect(isNavigationRequest).toBe(true);
+      expect(requestFrameName).toBe("held-demo-submission");
+      await expect(submit).toContainText("Try the live demo");
+      await expect(submit).toBeEnabled();
+    } finally {
+      releaseRequest?.();
+    }
+
+    await submission;
+    await expect(
+      page.frameLocator('iframe[name="held-demo-submission"]').locator("body"),
+    ).toHaveText("Submission complete");
+    await expect(page).toHaveURL(/\/projects\/access-control-demo$/);
+  });
+
   test("should render the AutoDash project and its lead image", async ({
     page,
   }) => {

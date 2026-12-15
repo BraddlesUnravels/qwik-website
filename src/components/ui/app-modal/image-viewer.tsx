@@ -31,7 +31,7 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
       <header
         class={[
           "flex min-w-0 flex-wrap items-center justify-between gap-3",
-          "border-b border-zinc-800 bg-zinc-950 pb-3",
+          "border-line bg-canvas border-b pb-3",
           "pt-[max(0.75rem,env(safe-area-inset-top,0px))]",
           "pl-[max(1rem,env(safe-area-inset-left,0px))]",
           "pr-[max(1rem,env(safe-area-inset-right,0px))]",
@@ -68,7 +68,7 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
       <div
         class={[
           "relative min-h-0 min-w-0 overflow-auto",
-          "overscroll-contain bg-zinc-950",
+          "bg-canvas overscroll-contain",
         ]}
         role="region"
         aria-label="Image area. At actual size, scroll to explore the image."
@@ -79,7 +79,7 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
             role="status"
             class={[
               "absolute top-4 left-4 rounded-lg",
-              "bg-zinc-900 px-3 py-2 text-sm text-zinc-300",
+              "bg-dialog-surface text-dialog-ink px-3 py-2 text-sm",
             ]}
           >
             Loading image…
@@ -134,15 +134,17 @@ export const ImageViewer = component$<ImageViewerProps>(({ show, image }) => {
       </div>
 
       <footer
+        tabIndex={0}
+        aria-label="Image caption"
         class={[
           "max-h-[20dvh] min-h-0 overflow-auto overscroll-contain",
-          "border-t border-zinc-800 bg-zinc-950 pt-3",
+          "border-line bg-canvas border-t pt-3",
           "pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]",
           "pl-[max(1rem,env(safe-area-inset-left,0px))]",
           "pr-[max(1rem,env(safe-area-inset-right,0px))]",
         ]}
       >
-        <Modal.Description class="text-sm leading-relaxed text-zinc-300">
+        <Modal.Description class="text-dialog-ink text-sm leading-relaxed">
           {image.caption}
         </Modal.Description>
       </footer>

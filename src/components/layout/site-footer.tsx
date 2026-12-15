@@ -27,14 +27,14 @@ const socialLinks = [
 
 export default component$(() => {
   return (
-    <footer class="border-t border-zinc-800">
+    <footer class="border-footer-line border-t">
       <ContentContainer>
         <div class="flex items-center py-5 lg:grid lg:grid-cols-2 lg:items-end lg:gap-8">
           <div id="site-footer-author" class="hidden flex-col gap-1 lg:flex">
-            <Typography variant="small" tone="default" class="text-zinc-100">
+            <Typography variant="small" tone="default" class="text-footer-ink">
               Bradley Laskey
             </Typography>
-            <Typography variant="small" tone="default" class="text-zinc-100">
+            <Typography variant="small" tone="default" class="text-footer-ink">
               Full Stack Developer
             </Typography>
           </div>
@@ -48,7 +48,7 @@ export default component$(() => {
                   <a
                     href={link.href}
                     target="_blank"
-                    class="flex flex-row items-center text-zinc-400 hover:text-zinc-100"
+                    class="text-footer-muted hover:text-footer-ink flex flex-row items-center"
                   >
                     <link.icon class="h-5 w-5" />
                     <span class="ml-2">{link.label}</span>
@@ -60,7 +60,7 @@ export default component$(() => {
               <Typography
                 variant="small"
                 tone="muted"
-                class="mt-0.5 text-zinc-100"
+                class="text-footer-ink mt-0.5"
               >
                 {year} ·{" "}
                 <span class="hidden md:inline lg:hidden">Bradley Laskey</span> v

@@ -21,10 +21,10 @@ export const MobileBackToTop = component$<{ visible: boolean }>(
         }}
         class={twMerge([
           "fixed right-5 z-40 inline-flex size-11",
-          "items-center justify-center rounded-full",
+          "items-center justify-center rounded-md",
           "bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))]",
-          "border border-emerald-400/30 bg-slate-950/90",
-          "text-xl text-emerald-300 shadow-lg",
+          "bg-canvas border-line-action border",
+          "text-accent text-xl",
           "transition-[opacity,visibility] duration-200",
           "motion-reduce:transition-none lg:hidden",
           visible

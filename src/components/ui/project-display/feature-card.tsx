@@ -13,7 +13,7 @@ export type CardProps = {
 const ListChip = ({ key, item }: { key?: string; item?: string }) => (
   <li
     key={key}
-    class="text-ink-soft rounded-full border border-white/10 bg-emerald-400/10 px-3 py-1 text-xs"
+    class="text-accent border-line-chip bg-surface-chip rounded-md border px-3 py-1 text-xs"
   >
     {item}
   </li>
@@ -21,10 +21,9 @@ const ListChip = ({ key, item }: { key?: string; item?: string }) => (
 
 const twFeaturedLink = twMerge([
   "feature-card group h-full",
-  "relative flex min-h-[340px] min-w-0 flex-col rounded-[20px]",
+  "relative flex min-h-[340px] min-w-0 flex-col rounded-[9px]",
   "p-5 lg:p-7 transition duration-200 ease-out",
-  "motion-safe:hover:-translate-y-1 hover:shadow-xl",
-  "focus-visible:outline-brand-bright",
+  "focus-visible:outline-accent",
   "focus-visible:outline-2 focus-visible:outline-offset-4",
   "motion-reduce:transition-none",
 ]);
@@ -38,9 +37,9 @@ export default component$<CardProps>(({ project, index }) => (
 
       <Typography
         aria-hidden="true"
-        tone="emerald"
+        tone="brand"
         variant="eyebrow"
-        class="tracking-wide"
+        class="text-brand-muted tracking-wide"
       >
         {String(index + 1).padStart(2, "0")}
       </Typography>
@@ -64,7 +63,7 @@ export default component$<CardProps>(({ project, index }) => (
         ))}
       </ul>
 
-      <div class="mt-6 flex items-center justify-between gap-4 border-t border-t-cyan-400/30 pt-5">
+      <div class="border-t-feature-divider/30 mt-6 flex items-center justify-between gap-4 border-t pt-5">
         <Typography variant="body" class="font-medium">
           View project
         </Typography>

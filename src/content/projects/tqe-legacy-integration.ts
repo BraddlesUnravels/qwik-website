@@ -148,7 +148,7 @@ export default {
     },
   ],
   related: [
-    { label: "Commercial engineering", href: "/about/commercial-engineering/" },
-    { label: "Qwik and HubSpot", href: "/projects/qwik-hubspot/" },
+    { label: "Commercial engineering", href: "/about/approach" },
+    { label: "Qwik and HubSpot", href: "/projects/site-rebuild/" },
   ],
 } satisfies Project;

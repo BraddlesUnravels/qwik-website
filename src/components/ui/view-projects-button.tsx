@@ -43,9 +43,9 @@ export const ViewProjectsButton = component$(() => {
         class={twMerge([
           "fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] left-1/2 z-40",
           "inline-flex min-h-11 -translate-x-1/2 items-center gap-2",
-          "rounded-full border border-emerald-400/30 bg-slate-950/90",
-          "px-5 py-3 text-sm font-medium text-emerald-300 shadow-lg",
-          "transition-[opacity,visibility,background-color] duration-200 hover:bg-emerald-950",
+          "bg-canvas border-line-action rounded-md border",
+          "text-accent px-5 py-3 text-sm font-medium",
+          "hover:bg-surface-action-hover transition-[opacity,visibility,background-color] duration-200",
           "focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none",
           visible
             ? "visible opacity-100"

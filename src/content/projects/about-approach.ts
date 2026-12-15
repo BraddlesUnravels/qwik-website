@@ -137,7 +137,7 @@ export default {
   related: [
     {
       label: "PipelineAxis CRM integration",
-      href: "/projects/crm-legacy-integration/",
+      href: "/projects/tqe-legacy-integration/",
     },
   ],
 } satisfies Project;

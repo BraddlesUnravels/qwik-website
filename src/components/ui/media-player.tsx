@@ -71,7 +71,7 @@ const NativeVideo = (props: NativeVideoProps) => (
           }
         : undefined
     }
-    class="mx-auto block h-auto max-h-[min(75svh,48rem)] w-full max-w-full rounded-xl border border-white/10 bg-black object-contain"
+    class="border-overlay-ink/10 bg-media-black mx-auto block h-auto max-h-[min(75svh,48rem)] w-full max-w-full rounded-xl border object-contain"
   >
     {props.tracks?.map((track) => (
       <track key={track.src} kind="captions" {...track} />
