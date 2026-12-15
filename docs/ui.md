@@ -6,7 +6,13 @@
 
 Use the `variant` prop on [Typography](../src/components/ui/typography.tsx) for the visual treatment and `as` when the page needs a different HTML element. For example, a supporting section can use `as="h2"` with `variant="body-large"`.
 
+The default is `body`, rendered as a `p` with the `default` (ink) tone. `display` and `heading-1` default to `h1`, `heading-2` to `h2`, `heading-3` to `h3`, and `body-large`, `body` and `small` to `p`. `eyebrow`, `x-small`, `caption` and `foot-note` default to `span`. Override with `as="h1"` through `as="h6"`, `p`, `span` or `div` to suit the surrounding document.
+
+Use the semantic tones `default`, `soft`, `muted`, `accent`, `brand`, `brand-muted`, `brand-bright`, `success` and `on-brand` for theme colours. `on-brand` is for brand-coloured surfaces, not the dark canvas. Alignment is inherited when omitted; specify `left`, `center` or `right` to override it.
+
 Typography merges its variant, tone, alignment and caller classes through the local [Tailwind Merge configuration](../src/lib/tw-merge.ts). If you add a custom `--text-*` size, register the size name there so it merges correctly with other text sizes. The caption size lives in `fonts.css`. The eyebrow’s word spacing is set on its typography variant.
+
+Caller classes come last and win supported conflicts in the same breakpoint and state; responsive and state classes retain their scope. A size utility can replace its associated line-height, so specify custom leading explicitly when needed. For example, the hero retains `text-header leading-[1.4]` on body paragraphs.
 
 ## Browser checks
 

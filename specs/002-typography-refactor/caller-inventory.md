@@ -1,6 +1,8 @@
-# Portfolio Typography caller inventory — starting ledger
+# Portfolio Typography caller inventory
 
-Source-inspected from the supplied qwik-website archive, before 001. Every active JSX opening tag matched in src is indexed below; re-scan aliases and live checkout after 001, then record resulting props, before/after effective foreground and computed styles, retained exceptions, and verification. Different line numbers are expected. No row implies implementation. Native elements are not automatically migration targets.
+The first table is the historical, pre-001 starting ledger, not the current
+state. The post-001 baseline and local candidate reconciliation follow it.
+Native elements are not automatically migration targets.
 
 Initial source occurrences: 43 (not a test assertion).
 
@@ -56,3 +58,50 @@ Initial source occurrences: 43 (not a test assertion).
 - Check each changed foreground against actual canvas/card/header surfaces, including muted text; record before and after CSS color and whether intentional/unchanged. No hardcoded hex expected in automated Typography tests.
 - Two hero paragraphs are actual callers; keep text-header size utility and 1.4 leading. Project stat value is a span inside dd, not a business proof paragraph.
 - Existing custom heading styles, body size/leading, mono labels and nested icon/text scopes are justified unless equivalent component options reproduce effective styling. Footer version may need explicit tone chosen after baseline; do not assume class and prop agree.
+
+## Post-001 baseline and candidate reconciliation
+
+Source re-scan at `5fe7e061969e258ff5da7f3c0bcc57d709da6c4c`
+and the local candidate: 43 opening tags across 15 consumer files, all
+importing `Typography` by that name (no aliased imports found). Rows below
+group occurrences in source order. Colours are effective foregrounds, not
+necessarily inherited parent colours. The default role was already ink
+before this feature. The 001 `emerald` mapping was already brand gold and
+`teal` already accent; neither replacement changes its effective colour.
+
+| Consumer and occurrences   | Candidate element/colour and disposition                                                                                                                                                                                                                                                                         |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layout/site-footer` (3)   | Small paragraphs remain `text-footer-ink`, including version despite its muted prop; retain footer-specific colour, not exactly the ink token.                                                                                                                                                                   |
+| `home-page-header` (5)     | Gold eyebrow; display h1 in ink with nested accent highlight; two ink body paragraphs retain `text-header` and `leading-[1.4]`; toolkit eyebrow ink. Only redundant `as` removed.                                                                                                                                |
+| `media-player` (1)         | Caption span inside labelled figcaption: ink → muted, correcting parent colour being masked.                                                                                                                                                                                                                     |
+| `experience-list` (1)      | Ink body-large h2 retained as meaningful override.                                                                                                                                                                                                                                                               |
+| `feature-card` (6)         | Gold category, muted-gold index, ink h3, soft description, ink action label and icon. The muted-gold and soft classes become equivalent tones; tracking and relaxed leading remain.                                                                                                                              |
+| `feature-list` (3)         | Gold eyebrow, ink h2 and ink small paragraph; responsive alignment retained.                                                                                                                                                                                                                                     |
+| `project-card` (7)         | Gold category, muted-gold index, ink h3, soft description, accent inline evidence, ink action label and icon. Parent action brand-bright was masked by default ink before and remains so. Heading's size, leading, weight and tracking; description's small size/relaxed leading; inline evidence size retained. |
+| `stat-card` (2)            | Ink body-large span in `dd`, accent small description. Explicit leading, weight, tracking and wrapping retained. Former `teal` was already accent.                                                                                                                                                               |
+| `project-page/header` (1)  | Gold eyebrow, equivalent to former `emerald`.                                                                                                                                                                                                                                                                    |
+| `reflection` (2)           | Brand-bright mono label and ink paragraph retain bespoke size, casing, weight and spacing.                                                                                                                                                                                                                       |
+| `related-links` (1)        | Brand-bright mono paragraph retains bespoke type treatment.                                                                                                                                                                                                                                                      |
+| `project-page/section` (3) | Ink h3 retains bespoke size and tracking; bullet and step spans change ink → soft to match their intended list context.                                                                                                                                                                                          |
+| `technologies` (1)         | Ink h2 retains custom size and weight.                                                                                                                                                                                                                                                                           |
+| `section-heading` (2)      | Ink h2 and muted paragraph; redundant `as` removed.                                                                                                                                                                                                                                                              |
+| `routes/index` (5)         | Ink eyebrow and h2; three approach paragraphs change ink → soft to match intended parent colour.                                                                                                                                                                                                                 |
+
+Conscious foreground changes are therefore caption ink `#f1f3f9` → muted
+`#a0adc2`, and approach/subsection bullet and step ink → soft `#bec6d5`.
+No legacy name is retained as an alias. Custom classes listed above preserve
+existing footer, type rhythm, responsive, or inline semantics rather than
+replacing a standard role. There is no business proof strip.
+
+At 320/768/1280 the pre-change production hero measured
+15.36/21.504, 19.9678/27.9549 and 25.2341/35.3278 px
+(font-size/line-height), ink, weight 400 and normal tracking for both
+paragraphs. Candidate browser checks reproduce those sizes, leading and ink.
+At 1280, actual approach soft and caption muted render on the canvas
+`#0c101b` with a body radial glow up to `#242d4b`; metric accent renders on
+card `#181f2c`. WCAG contrast against canvas and conservative brightest glow
+respectively: soft 11.06:1 / 7.88:1, muted 8.37:1 / 5.96:1. Accent on card
+is 12.46:1; metric ink on card is 14.89:1. The source subsection fixtures
+exercise soft bullet/step spans; no matching rendered subsection span was
+found in the inspected route set. These are targeted checks, not a full-site
+contrast or accessibility audit.

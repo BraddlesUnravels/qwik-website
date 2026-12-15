@@ -18,7 +18,7 @@ export default component$<CardProps>(({ project, index }) => (
   <Link id="project-card" href={project.path} class={twProjectCard}>
     <div class="mb-2 flex items-start justify-between gap-4">
       <Typography
-        tone="emerald"
+        tone="brand"
         variant="x-small"
         class="font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
       >
@@ -26,9 +26,9 @@ export default component$<CardProps>(({ project, index }) => (
       </Typography>
 
       <Typography
-        tone="emerald"
+        tone="brand-muted"
         variant="x-small"
-        class="text-brand-muted font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
+        class="font-mono font-semibold tracking-wider uppercase [word-spacing:-0.12em]"
       >
         {String(index + 1).padStart(2, "0")}
       </Typography>
@@ -36,12 +36,12 @@ export default component$<CardProps>(({ project, index }) => (
 
     <Typography
       as="h3"
-      class="font-display text-ink mt-3 text-xl leading-snug font-semibold tracking-[-0.035em] text-balance"
+      class="font-display mt-3 text-xl leading-snug font-semibold tracking-[-0.035em] text-balance"
     >
       {project.title}
     </Typography>
 
-    <Typography as="p" class="text-ink-soft mt-3 text-sm leading-relaxed">
+    <Typography tone="soft" class="mt-3 text-sm leading-relaxed">
       {project.description}
     </Typography>
 
@@ -57,7 +57,7 @@ export default component$<CardProps>(({ project, index }) => (
                 ·
               </span>
             )}
-            <Typography as="span" class="text-accent self-center text-sm">
+            <Typography as="span" tone="accent" class="self-center text-sm">
               {item}
             </Typography>
           </li>

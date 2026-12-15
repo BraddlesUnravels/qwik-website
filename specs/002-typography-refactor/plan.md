@@ -1,6 +1,6 @@
 # Implementation plan — Typography (portfolio)
 
-**Pending.** Start only after 001 token/shell foundation and delivery checks are reconciled. See [spec](spec.md), [contract](contracts/typography.md), [data model](data-model.md), [caller inventory](caller-inventory.md), [test plan](test-plan.md), [tasks](tasks.md). The portfolio has its own caller set and baseline. Bun 1.3.12, Qwik 1.20.0, Tailwind 4 and tailwind-merge already installed in the real checkout; no upgrade.
+**Implemented locally.** The 001 theme prerequisite is present. See [task evidence](tasks.md) for the candidate, verification, review and toolchain caveat. This does not authorize release. See [spec](spec.md), [contract](contracts/typography.md), [data model](data-model.md), [caller inventory](caller-inventory.md), [test plan](test-plan.md) and [quickstart](quickstart.md). The portfolio has its own caller set and baseline.
 
 ## Design
 

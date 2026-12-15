@@ -11,10 +11,10 @@ export default component$(() => {
   return (
     <header class={twHeader}>
       <div id="header-intro" class="pt-5 lg:pt-10 2xl:pt-12">
-        <Typography variant="eyebrow" tone="emerald">
+        <Typography variant="eyebrow" tone="brand">
           Bradley Laskey · Full Stack Developer
         </Typography>
-        <Typography as="h1" variant="display" class="mt-4 lg:mt-8 2xl:mt-10">
+        <Typography variant="display" class="mt-4 lg:mt-8 2xl:mt-10">
           <span class="block">I think in business problems.</span>{" "}
           <span class="text-accent mt-4 block lg:mt-7">
             I build in code
@@ -39,9 +39,8 @@ export default component$(() => {
         </Typography>
       </div>
       <Typography
-        as="p"
-        variant="header-text"
-        class="mt-8 min-h-15 max-w-5xl lg:mt-12"
+        variant="body"
+        class="text-header mt-8 min-h-15 max-w-5xl leading-[1.4] lg:mt-12"
       >
         I'm a full-stack developer with five years of production experience
         across front and back-end development, APIs, databases and cloud
@@ -49,9 +48,8 @@ export default component$(() => {
       </Typography>
 
       <Typography
-        as="p"
-        variant="header-text"
-        class="mt-8 min-h-15 max-w-5xl lg:mt-12"
+        variant="body"
+        class="text-header mt-8 min-h-15 max-w-5xl leading-[1.4] lg:mt-12"
       >
         I build applications, modernise legacy platforms and connect systems
         that weren't designed to connect. Turning technical complexity into

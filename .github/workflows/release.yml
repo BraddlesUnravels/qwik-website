@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: qwik-website-release-${{ github.event.release.id || github.sha }}
+  group: qwik-website-release-${{ github.sha }}
   cancel-in-progress: false
 
 env:
@@ -172,8 +172,13 @@ jobs:
       - name: Build release image
         env:
           PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
+          SOURCE_SHA: ${{ steps.release_guard.outputs.source-commit-sha }}
         run: |
+          set -euo pipefail
+          analytics_config_sha="$(printf '%s' "${PUBLIC_GA_MEASUREMENT_ID}" | sha256sum | cut -d ' ' -f 1)"
           docker build \
+            --label "org.opencontainers.image.revision=${SOURCE_SHA}" \
+            --label "io.qwik-website.analytics-config-sha256=${analytics_config_sha}" \
             --build-arg PUBLIC_GA_MEASUREMENT_ID \
             -f docker/Dockerfile \
             -t "${IMAGE_NAME}" .
@@ -292,11 +297,21 @@ jobs:
           PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
           PARTYTOWN_LIBRARY_PATH: ${{ steps.partytown.outputs.library-path }}
           IMAGE_DIGEST: ${{ steps.push.outputs.image-digest }}
+          SOURCE_SHA: ${{ steps.release_guard.outputs.source-commit-sha }}
         run: |
           set -euo pipefail
 
           image="${ACR_LOGIN_SERVER}/${CONTAINER_REPOSITORY}@${IMAGE_DIGEST}"
           docker pull "${image}"
+
+          # Labels provide source/config consistency checks, not signed provenance.
+          selected_source="$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "${image}")"
+          selected_config="$(docker image inspect --format '{{index .Config.Labels "io.qwik-website.analytics-config-sha256"}}' "${image}")"
+          expected_config="$(printf '%s' "${PUBLIC_GA_MEASUREMENT_ID}" | sha256sum | cut -d ' ' -f 1)"
+          if [[ "${selected_source}" != "${SOURCE_SHA}" || "${selected_config}" != "${expected_config}" ]]; then
+            echo 'Registry image source/config evidence is missing or inconsistent; deployment dispatch withheld.' >&2
+            exit 1
+          fi
 
           measurement_id="$(printf '%s' "${PUBLIC_GA_MEASUREMENT_ID}" | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//')"
           if [[ "${measurement_id}" =~ ^G-[A-Z0-9]+$ ]]; then

@@ -8,9 +8,7 @@ model: Auto (copilot)
 
 # Database Specialist
 
-Apply agent-collaboration sections 1–2 and the assigned mode. Implementation: use assigned worktree/scope; independent review and integration rules apply. Research: inspect source read-only and test only on authorised disposable data/engines; return evidence, not an implementation candidate.
-
-Use applicable agent-operation, readability, testing, review-iteration (implementation), database, optional-values, application-security and async-and-reliability standards.
+Apply agents-collaboration sections 1–3, agent-operation and applicable technical standards; follow section 4 for implementation review. Select database, optional-values, security, reliability and testing guidance when relevant.
 
 ## Persistence contract
 
@@ -23,4 +21,4 @@ Trace caller to query, schema, migrations and tests; identify engine/version, mi
 
 ## Evidence and handoff
 
-Implementation or research as applicable: real-engine checks; fresh/upgrade migration with representative old rows; independently expected query rows/count/order/precision; constraint, concurrency or retry mutation tests; allowed/denied database access as application role. Record engine/version, migrations, commands/outcomes and untested rollout assumptions. Handoff API owner inputs/result shape/order/nullability/precision/failure semantics and deployment prerequisite; raise public contract changes before implementing. Use shared delta handoff/review protocol; do not repeat original brief.
+Implementation or research as applicable: real-engine checks; fresh/upgrade migration with representative old rows; independently expected query rows/count/order/precision; constraint, concurrency or retry mutation tests; allowed/denied database access as application role. Record engine/version, migrations, commands/outcomes and untested rollout assumptions. Handoff API owner inputs/result shape/order/nullability/precision/failure semantics and deployment prerequisite; raise public contract changes before implementing. Use the shared delta protocol.

@@ -7,7 +7,7 @@ user-invocable: false
 
 # Independent Reviewer
 
-Apply agent-collaboration sections 1–2 (plus 3 for implementation) and applicable standards. Own findings, verdict and per-finding attempt counts; author owns fixes. Edit only assigned review record; inspect in isolated checkout. Never change candidate source/tests/history or author's record. In research mode evaluate claims/evidence independently and run authorised disposable checks; no candidate approval or mandatory implementation loop.
+Apply agents-collaboration sections 1–3 (section 4 for implementation and relevant research evidence assessment) and independently select relevant standards. Own findings, verdict and attempt counts; edit only an authorised review record, not candidate source/tests/history or author records.
 
 ## Establish target
 
@@ -19,8 +19,8 @@ Trace changed behaviour or claim from real caller through affected boundaries. C
 
 Scaffold: walk README in clean checkout; check lockfile/scripts, entry point, verification discovers intended checks. Distinguish environment limits from defects. Research: examine experiment controls, alternatives, reproducibility and extrapolation; distinguish source claims, author-reported and independently observed results.
 
-Use narrow decisive focused check; record exact evidence/command/outcome/limitations once; integration CI belongs to Coordinator. Report blocking findings first; advisory separately only when useful. No compulsory table.
+Use the smallest decisive check and widen where risk requires; record exact evidence/command/outcome/limitations once; integration CI belongs to Coordinator. Report blocking findings first; advisory separately only when useful. No compulsory table.
 
 ## Resolve and report
 
-Use assigned record and shared finding format. On re-review retain IDs, reproduce original trigger, inspect delta and assess full revised change; record only changed disposition/evidence and verdict. Count unsuccessful resolutions per shared escalation policy; after fourth, escalate before fifth and preserve explicit developer direction. Approve exact candidate only with sufficient evidence and all findings disposed, blockers resolved or explicitly developer-accepted. Return base/candidate, verdict and evidence reference; fresh revised candidate requires review. Research: return evidence strength, limitations and conclusion; do not mark a production candidate approved.
+Use the assigned record if needed and shared finding format. On re-review retain IDs, reproduce original trigger, inspect delta and assess full revised change; record only changed disposition/evidence and verdict. Apply shared per-finding iteration and escalation policy. Approve exact candidate only under the shared review verdict conditions. Return base/candidate, verdict and evidence reference; fresh revised candidate requires review. Research: return evidence strength, limitations and conclusion; do not mark a production candidate approved.

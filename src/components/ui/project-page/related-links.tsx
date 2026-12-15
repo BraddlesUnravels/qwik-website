@@ -11,8 +11,8 @@ export const ProjectRelatedLinks = component$<{
   <footer class="bg-canvas-soft/70 border-overlay-ink/8 border-t">
     <div class="mx-auto w-full px-5 py-16 sm:px-8 lg:px-10">
       <Typography
-        as="p"
-        class="text-brand-bright font-mono text-xs font-semibold tracking-[0.16em] uppercase"
+        tone="brand-bright"
+        class="font-mono text-xs font-semibold tracking-[0.16em] uppercase"
       >
         Continue exploring
       </Typography>

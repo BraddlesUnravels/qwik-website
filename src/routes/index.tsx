@@ -18,23 +18,23 @@ export default component$(() => {
         <div class="mx-auto grid w-full gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-10 lg:py-32">
           <div>
             <Typography variant="eyebrow">How I work</Typography>
-            <Typography as="h2" variant="heading-2" class="mt-5">
+            <Typography variant="heading-2" class="mt-5">
               Start with the real workflow.
             </Typography>
           </div>
           <div class="text-ink-soft grid gap-6 text-lg">
-            <Typography as="p">
+            <Typography tone="soft">
               I ask people to show me what actually happens, inspect the systems
               and data behind it, and separate symptoms from causes before
               deciding what to build.
             </Typography>
-            <Typography as="p">
+            <Typography tone="soft">
               I favour solutions that fit the environment the business has.
               Sometimes that is a clean new application; sometimes it is a
               careful boundary around a legacy system that cannot yet be
               replaced.
             </Typography>
-            <Typography as="p">
+            <Typography tone="soft">
               In either case, I make the trade-offs visible and keep the result
               tied to a customer, security or operational need.
             </Typography>

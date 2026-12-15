@@ -1,6 +1,6 @@
 # Data Model: Typography authoring contract
 
-**Status**: Target contract, pending implementation. No database, persistence or mutable state. [Specification](spec.md#functional-requirements) is authoritative.
+**Status**: Implemented locally; no database, persistence or mutable state. [Specification](spec.md#functional-requirements) is authoritative.
 
 ## TypographyProps
 

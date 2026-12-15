@@ -33,6 +33,7 @@ coverage
 playwright-report
 playwright-results
 test-results
+/.github/validation/results.txt
 
 # Tmp Files
 FILE-BY-FILE-CHANGES.md
