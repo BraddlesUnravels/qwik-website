@@ -1,10 +1,11 @@
 import { Slot, component$ } from "@builder.io/qwik";
 import type { Project } from "~/content/types";
-import { GithubRepoButton } from "../github-repo-button";
+import { GithubRepoButton } from "../button/github-repo-button";
 import { CardRow } from "../project-display/stat-card";
 import { ProjectImages } from "../image-list";
 import { OptionalMedia } from "../media-player";
 import { Typography } from "../typography";
+import { SelectedWorkLink } from "../button/selected-work-link";
 
 type HeaderProps = {
   project: Pick<
@@ -23,18 +24,7 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
   return (
     <header class="w-full pt-10 pb-12 sm:pt-16 sm:pb-16">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <a
-          href="/#selected-projects"
-          class="group text-ink-muted hover:text-ink inline-flex items-center gap-2 text-sm font-semibold transition-colors"
-        >
-          <span
-            aria-hidden="true"
-            class="transition-transform group-hover:-translate-x-1"
-          >
-            ←
-          </span>
-          Selected work
-        </a>
+        <SelectedWorkLink />
         <GithubRepoButton url={project.repoUrl} />
       </div>
 

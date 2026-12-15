@@ -10,6 +10,7 @@ import { twMerge } from "~/lib/tw-merge";
 
 export const ViewProjectsButton = component$(() => {
   const projectsBelowViewport = useSignal<boolean>();
+  const mobileLayout = useSignal(false);
   const framePending = useSignal(false);
 
   const updateVisibility = $(() => {
@@ -19,10 +20,12 @@ export const ViewProjectsButton = component$(() => {
     requestAnimationFrame(() => {
       framePending.value = false;
 
+      mobileLayout.value = window.innerWidth < 1024;
       const projectsHeading = document.querySelector("#selected-projects h2");
       if (!projectsHeading) return;
 
       projectsBelowViewport.value =
+        mobileLayout.value &&
         projectsHeading.getBoundingClientRect().top >= window.innerHeight;
     });
   });
@@ -43,10 +46,10 @@ export const ViewProjectsButton = component$(() => {
         class={twMerge([
           "fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] left-1/2 z-40",
           "inline-flex min-h-11 -translate-x-1/2 items-center gap-2",
-          "bg-canvas border-line-action rounded-md border",
-          "text-accent px-5 py-3 text-sm font-medium",
-          "hover:bg-surface-action-hover transition-[opacity,visibility,background-color] duration-200",
-          "focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none",
+          "bg-brand text-ink-on-brand border-brand-muted rounded-lg border px-5 py-3 text-sm font-semibold",
+          "hover:bg-brand-hover transition-[opacity,visibility,background-color] duration-200",
+          "focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none",
+          "lg:hidden",
           visible
             ? "visible opacity-100"
             : "pointer-events-none invisible opacity-0",
@@ -55,7 +58,9 @@ export const ViewProjectsButton = component$(() => {
         View projects
         <span aria-hidden="true">&darr;</span>
       </a>
-      <MobileBackToTop visible={projectsBelowViewport.value === false} />
+      <MobileBackToTop
+        visible={mobileLayout.value && projectsBelowViewport.value === false}
+      />
     </>
   );
 });

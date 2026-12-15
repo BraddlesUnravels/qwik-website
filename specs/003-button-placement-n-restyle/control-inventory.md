@@ -1,4 +1,4 @@
-# Live control inventory — portfolio starting ledger (pending)
+# Live control inventory — portfolio reconciled ledger
 
 Source inspection of the supplied archive. Re-inventory after 001/002 before edits. Repeated render instances count as repeated controls even if there is a single JSX owner. Group only compatible semantics/state; distinct component types should not share a generic variant abstraction. Current line numbers may change.
 
@@ -29,3 +29,26 @@ Source inspection of the supplied archive. Re-inventory after 001/002 before edi
 Use a distinct dedicated file per genuinely shared action type, not one file per instance. Prefer stable typed inputs, semantic native anchors or native submit/action buttons; optional leading/trailing icons, icon-only named, text-only supported where component is meant to serve those cases. No empty controls or broad forwarding of button props onto anchors. Preserve Qwik QRL semantics if handler is passed, no serialization-breaking functions. Modal buttons and diagram tabs stay out of 003. No speculative common base, new palette or dependency.
 
 Mark final caller disposition plus verification evidence during execution. Reconcile controls rendered through maps, slots, headless modal components and conditionals; don't rely on grep counts alone.
+
+## Final implementation disposition and evidence
+
+The live in-scope action owners are now under `src/components/ui/button/`:
+
+- `home-mark.tsx` owns the bordered B/L home anchor.
+- `selected-work-link.tsx` owns the borderless Selected work link.
+- `github-repo-button.tsx` and `github-nav-button.tsx` remain separate fixed anchors.
+- `supporting-action-link.tsx` owns compatible supporting related, fallback and not-found anchors.
+- `text-button.tsx` owns borderless text navigation presentation.
+- `demo-submit-button.tsx` owns the native demo submit command.
+- `view-projects-button.tsx` owns the mobile floating work action.
+- `back-to-top-button.tsx` owns the independent mobile utility button.
+
+Final verification:
+
+- `bun run test.unit test/components/ui/action-ownership.test.tsx`: 5 passed.
+- `bun run build.types`: passed.
+- `bun run test.e2e playwright/home.pw.ts`: 6 passed.
+- `bun run ci`: passed formatting, lint, typecheck, build, 203 unit tests and 34 Playwright tests.
+- Exact implementation diff reviewed with no actionable code-review findings.
+- Home, nav, floating, supporting and utility behavior was assessed at 320, 375, 390, 768, 960, 961, 1023, 1024 and 1440 CSS pixels in the relevant browser checks.
+- The owner accepted the live result on 2026-12-16. Modal controls and diagram tabs have no feature diff.

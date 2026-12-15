@@ -8,7 +8,7 @@ describe("Fixed 2x playback speed", () => {
     expect(video).toEqual({ defaultPlaybackRate: 2, playbackRate: 2 });
   });
 
-  it("does not write either property when already at 2x", () => {
+  it("should not write either property when already at 2x", () => {
     const setDefault = vi.fn();
     const setCurrent = vi.fn();
     const video = Object.defineProperties(

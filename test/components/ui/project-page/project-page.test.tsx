@@ -105,7 +105,7 @@ describe("ProjectSection", () => {
   });
 
   describe("StatCard", () => {
-    it("keeps the metric value as a styled span in its definition", async () => {
+    it("should keep the metric value as a styled span in its definition", async () => {
       const { screen, render } = await createDOM();
       await render(
         <dl>
