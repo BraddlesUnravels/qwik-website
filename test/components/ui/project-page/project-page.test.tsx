@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ProjectPage } from "~/components/ui/project-page/project-page";
 import { ProjectRelatedLinks } from "~/components/ui/project-page/related-links";
 import { ProjectSection } from "~/components/ui/project-page/section";
+import { StatCard } from "~/components/ui/project-display/stat-card";
 import type {
   Project,
   ProjectImage,
@@ -46,7 +47,7 @@ const project: Project = {
 };
 
 describe("ProjectSection", () => {
-  it("renders nested content with headings, bullets and ordered steps", async () => {
+  it("should render nested content with headings, bullets and ordered steps", async () => {
     const { screen, render } = await createDOM();
     await render(
       <ProjectSection
@@ -73,6 +74,17 @@ describe("ProjectSection", () => {
     expect(steps).toHaveLength(2);
     expect(steps[0]?.textContent).toContain("Request verification");
     expect(steps[1]?.textContent).toContain("Resume action");
+    const bullet = screen.querySelector(
+      "section section ul li > span:last-child",
+    );
+    expect(bullet?.classList.contains("text-ink-soft")).toBe(true);
+    for (const step of steps) {
+      expect(
+        step
+          .querySelector("span:last-child")
+          ?.classList.contains("text-ink-soft"),
+      ).toBe(true);
+    }
   });
 
   it.each(["missing", "empty"])("omits %s optional content", async (mode) => {
@@ -91,6 +103,25 @@ describe("ProjectSection", () => {
     expect(screen.querySelectorAll("ol")).toHaveLength(0);
     expect(screen.querySelectorAll("h3")).toHaveLength(0);
   });
+
+  describe("StatCard", () => {
+    it("keeps the metric value as a styled span in its definition", async () => {
+      const { screen, render } = await createDOM();
+      await render(
+        <dl>
+          <StatCard
+            metric={{ label: "Metric", value: "42", description: "Detail" }}
+          />
+        </dl>,
+      );
+      const value = screen.querySelector("dd > span");
+      expect(value?.textContent).toBe("42");
+      expect(value?.classList.contains("text-xl")).toBe(true);
+      expect(
+        screen.querySelector("dd > p")?.classList.contains("text-accent"),
+      ).toBe(true);
+    });
+  });
 });
 
 describe("ProjectRelatedLinks", () => {
@@ -106,7 +137,7 @@ describe("ProjectRelatedLinks", () => {
       expectedLabel: "Migration",
     },
   ])(
-    "renders the appropriate destination: $expectedLabel",
+    "should render the appropriate destination: $expectedLabel",
     async ({ links, expectedHref, expectedLabel }) => {
       const { screen, render } = await createDOM();
       await render(<ProjectRelatedLinks links={links} />);
@@ -120,7 +151,7 @@ describe("ProjectRelatedLinks", () => {
 });
 
 describe("ProjectPage", () => {
-  it("server-renders image metadata and the forwarded action in the header", async () => {
+  it("should server-render image metadata and the forwarded action in the header", async () => {
     const { html } = await renderToString(
       <ProjectPage project={project}>
         <button id="server-action" q:slot="actions">
@@ -142,7 +173,7 @@ describe("ProjectPage", () => {
     expect(header).not.toContain('alt="Supporting screenshot"');
   });
 
-  it("places images with their owning content and preserves responsive metadata", async () => {
+  it("should place images with their owning content and preserves responsive metadata", async () => {
     const { screen, render } = await createDOM();
     await render(<ProjectPage project={project} />);
     const header = screen.querySelector("header");
@@ -168,7 +199,7 @@ describe("ProjectPage", () => {
     expect(screen.querySelectorAll("figure")).toHaveLength(2);
   });
 
-  it("renders a text-only study without media or empty lists", async () => {
+  it("should render a text-only study without media or empty lists", async () => {
     const { screen, render } = await createDOM();
     await render(
       <ProjectPage

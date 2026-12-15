@@ -1,4 +1,4 @@
-# Focused, durable Typography tests — pending
+# Focused, durable Typography tests
 
 Use existing Vitest Qwik createDOM and Playwright production build. Expectation tables are independent contract literals, not generated from component internals. Use local test content fixtures, stable IDs, semantic relationships and computed CSS. Do not add tests asserting marketing copy, total caller counts, full class strings, order of class tokens or pixel snapshots.
 

@@ -16,7 +16,7 @@ export const StatCard = component$<{ metric: ProjectMetric }>(({ metric }) => (
         {metric.value}
       </Typography>
       {metric.description && (
-        <Typography variant="small" tone="teal" class="mt-2">
+        <Typography variant="small" tone="accent" class="mt-2">
           {metric.description}
         </Typography>
       )}

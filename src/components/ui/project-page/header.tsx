@@ -39,7 +39,7 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
       </div>
 
       <div class="mt-10 max-w-5xl sm:mt-12">
-        <Typography variant="eyebrow" tone="emerald">
+        <Typography variant="eyebrow" tone="brand">
           {project.category}
         </Typography>
         <h1 class="font-display text-ink mt-5 text-[clamp(2.25rem,5vw,4rem)] leading-[1.08] font-semibold tracking-[-0.045em] text-balance">

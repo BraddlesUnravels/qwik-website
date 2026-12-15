@@ -6,15 +6,12 @@ export const ProjectReflection = component$<{ lesson?: string }>(
     lesson && (
       <aside class="rounded-card border-brand/25 bg-brand/8 shadow-glow border p-7 sm:p-9">
         <Typography
-          as="p"
-          class="text-brand-bright font-mono text-xs font-semibold tracking-[0.16em] uppercase"
+          tone="brand-bright"
+          class="font-mono text-xs font-semibold tracking-[0.16em] uppercase"
         >
           Key reflection
         </Typography>
-        <Typography
-          as="p"
-          class="font-display text-ink mt-4 text-2xl font-medium tracking-tight"
-        >
+        <Typography class="font-display mt-4 text-2xl font-medium tracking-tight">
           {lesson}
         </Typography>
       </aside>

@@ -1,7 +1,7 @@
 # Feature Specification: Semantic, theme-aligned Typography — portfolio
 
 **Target**: `qwik-website`
-**Status**: Ready for implementation after 001; NOT STARTED / NOT VERIFIED.
+**Status**: Implemented and locally verified; independent review approved the implementation candidate. See [task evidence](tasks.md). No release is authorized.
 **Input**: The prior approved Typography contract, adapted to the portfolio source. The 001 Cobalt Slate Gold palette is the dependency; confirm it is implemented and its semantic tokens compile before editing.
 
 Preserve all 11 retained variant treatments, 9 semantic tones and 9 override elements. Remove legacy variants/tones without aliases; keep custom-class precedence. The original business site's unused-header-text assumption does not hold here. The two paragraphs require coordinated migration. No business-only callers or public fixtures are required.

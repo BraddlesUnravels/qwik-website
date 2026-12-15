@@ -1,6 +1,6 @@
 # UI Contract: Typography
 
-**Status**: Target contract, pending portfolio implementation and verification.
+**Status**: Implemented locally; the implementation candidate passed verification and independent review.
 
 **Boundary**: `Typography` exported from
 `src/components/ui/typography.tsx`, consumed by this repository's Qwik JSX.

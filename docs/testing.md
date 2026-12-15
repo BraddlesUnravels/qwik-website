@@ -27,4 +27,6 @@ For a focused check of the media regression tests, run `node scripts/test-media-
 
 The [pre-commit hook](../.husky/pre-commit) checks formatting, lint and types. The [pre-push hook](../.husky/pre-push) runs `test.all`. [GitHub CI](../.github/workflows/ci.yml) runs on pull requests and pushes to `main`. The `stage` label adds a separate [container check](../.github/workflows/integration.yml).
 
+After running the relevant checks for the same changes, set `SKIP_LOCAL_CHECKS=1` for an individual `git commit` or `git push` to avoid repeating local hooks. This does not skip GitHub CI. For an exceptional GitHub CI skip, GitHub recognizes `[skip ci]` in the commit message for `push` and `pull_request` workflows; required checks may remain pending and block merging. A skipped run is not verification evidence.
+
 The unit tests call some route handlers directly. For the status and headers a real request receives, run the [built container](deployment.md#check-the-container-locally) and check it over HTTP. The health probe and MP4 range requests are useful checks here.
