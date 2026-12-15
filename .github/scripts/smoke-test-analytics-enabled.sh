@@ -17,7 +17,7 @@ if [[ -n "${partytown_library_path}" && ! "${partytown_library_path}" =~ ^/.+/$ 
   exit 1
 fi
 
-start_smoke_container "${image}" 18080
+start_smoke_container "${image}"
 
 for path in / /projects/access-control-demo; do
   fetch_smoke_page "${path}"
@@ -47,8 +47,8 @@ for asset in partytown-sw.js partytown.js partytown-sandbox-sw.html; do
     curl --silent --show-error \
       --output "${smoke_body_file}" \
       --dump-header "${smoke_headers_file}" \
-      --write-out '%{http_code}' \
-      "${smoke_url}${partytown_library_path}${asset}" || true
+      --write-out '%{http_code}' --max-time 15 \
+      "${smoke_url}${partytown_library_path}${asset}"
   )"
   if [[ "${status}" != '200' ]]; then
     echo "Partytown asset ${asset} expected HTTP 200, got ${status}." >&2

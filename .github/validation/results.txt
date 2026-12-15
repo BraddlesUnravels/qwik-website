@@ -1,0 +1,172 @@
+PASS 8 agents, 12 standards, 15 skills
+PASS only Coordinator and Research Lead user-invocable
+PASS unique named agents
+PASS resolved standard metadata async-and-reliability
+PASS resolved standard metadata application-security
+PASS resolved standard metadata ui-and-state
+PASS resolved standard metadata readability
+PASS resolved standard metadata agent-operation
+PASS resolved standard metadata api-contracts
+PASS resolved standard metadata typescript
+PASS resolved standard metadata optional-values
+PASS resolved standard metadata testing
+PASS resolved standard metadata database
+PASS resolved standard metadata dependencies-and-ci
+PASS resolved standard metadata agents-collaboration
+PASS skill name matches directory speckit-tasks
+PASS skill name matches directory speckit-analyze
+PASS skill name matches directory speckit-implement
+PASS skill name matches directory runtime-analytics
+PASS skill name matches directory project-media
+PASS skill name matches directory speckit-constitution
+PASS skill name matches directory speckit-clarify
+PASS skill name matches directory speckit-plan
+PASS skill name matches directory release
+PASS skill name matches directory portfolio-content
+PASS skill name matches directory code-review
+PASS skill name matches directory speckit-converge
+PASS skill name matches directory speckit-checklist
+PASS skill name matches directory speckit-specify
+PASS skill name matches directory start-assignment
+PASS no retired standard references standards/async-and-reliability/STANDARD.md
+PASS no retired standard references standards/application-security/STANDARD.md
+PASS no retired standard references standards/ui-and-state/STANDARD.md
+PASS no retired standard references standards/readability/STANDARD.md
+PASS no retired standard references standards/agent-operation/STANDARD.md
+PASS no retired standard references standards/api-contracts/STANDARD.md
+PASS no retired standard references standards/typescript/STANDARD.md
+PASS no retired standard references standards/optional-values/STANDARD.md
+PASS no retired standard references standards/testing/STANDARD.md
+PASS no retired standard references standards/database/STANDARD.md
+PASS no retired standard references standards/dependencies-and-ci/STANDARD.md
+PASS no retired standard references standards/agents-collaboration/STANDARD.md
+PASS no retired standard references agents/ssr-specialist.agent.md
+PASS no retired standard references agents/repository-scaffolder.agent.md
+PASS no retired standard references agents/software-architect.agent.md
+PASS no retired standard references agents/research-lead.agent.md
+PASS no retired standard references agents/coordinator.agent.md
+PASS no retired standard references agents/independent-reviewer.agent.md
+PASS no retired standard references agents/frontend-specialist.agent.md
+PASS no retired standard references agents/database-specialist.agent.md
+PASS no retired standard references skills/speckit-tasks/SKILL.md
+PASS relative shared reference resolves skills/speckit-tasks/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS relative shared reference resolves skills/speckit-tasks/SKILL.md -> ../speckit-implement/references/feature-resolution.md
+PASS relative shared reference resolves skills/speckit-tasks/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS no retired standard references skills/speckit-analyze/SKILL.md
+PASS relative shared reference resolves skills/speckit-analyze/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS relative shared reference resolves skills/speckit-analyze/SKILL.md -> ../speckit-implement/references/feature-resolution.md
+PASS relative shared reference resolves skills/speckit-analyze/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS no retired standard references skills/speckit-implement/SKILL.md
+PASS relative shared reference resolves skills/speckit-implement/SKILL.md -> references/feature-resolution.md
+PASS relative shared reference resolves skills/speckit-implement/SKILL.md -> references/hooks.md
+PASS no retired standard references skills/speckit-constitution/SKILL.md
+PASS relative shared reference resolves skills/speckit-constitution/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS relative shared reference resolves skills/speckit-constitution/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS no retired standard references skills/speckit-clarify/SKILL.md
+PASS relative shared reference resolves skills/speckit-clarify/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS relative shared reference resolves skills/speckit-clarify/SKILL.md -> ../speckit-implement/references/feature-resolution.md
+PASS relative shared reference resolves skills/speckit-clarify/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS no retired standard references skills/speckit-plan/SKILL.md
+PASS relative shared reference resolves skills/speckit-plan/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS relative shared reference resolves skills/speckit-plan/SKILL.md -> ../speckit-implement/references/feature-resolution.md
+PASS relative shared reference resolves skills/speckit-plan/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS no retired standard references skills/code-review/SKILL.md
+PASS no retired standard references skills/speckit-converge/SKILL.md
+PASS relative shared reference resolves skills/speckit-converge/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS relative shared reference resolves skills/speckit-converge/SKILL.md -> ../speckit-implement/references/feature-resolution.md
+PASS relative shared reference resolves skills/speckit-converge/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS no retired standard references skills/speckit-checklist/SKILL.md
+PASS relative shared reference resolves skills/speckit-checklist/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS relative shared reference resolves skills/speckit-checklist/SKILL.md -> ../speckit-implement/references/feature-resolution.md
+PASS relative shared reference resolves skills/speckit-checklist/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS no retired standard references skills/speckit-specify/SKILL.md
+PASS relative shared reference resolves skills/speckit-specify/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS relative shared reference resolves skills/speckit-specify/SKILL.md -> ../speckit-implement/references/hooks.md
+PASS no retired standard references skills/start-assignment/SKILL.md
+PASS bash syntax smoke-test-analytics-enabled.sh
+PASS bash syntax smoke-test-common.sh
+PASS bash syntax smoke-test-analytics-disabled.sh
+PASS workflow YAML ci.yml
+PASS full SHA syntax: Checkout
+PASS full SHA syntax: Setup Bun
+PASS workflow Bash syntax: Install dependencies
+PASS workflow Bash syntax: Format
+PASS workflow Bash syntax: Lint
+PASS workflow Bash syntax: Typecheck
+PASS workflow Bash syntax: Unit tests
+PASS workflow Bash syntax: Build
+PASS workflow Bash syntax: Install Playwright Chromium
+PASS workflow Bash syntax: Browser tests
+PASS full SHA syntax: Upload Playwright report
+PASS workflow YAML release.yml
+PASS full SHA syntax: Checkout source commit
+PASS workflow Bash syntax: Validate release source
+PASS full SHA syntax: Setup Bun
+PASS workflow Bash syntax: Install dependencies
+PASS workflow Bash syntax: Format
+PASS workflow Bash syntax: Lint
+PASS workflow Bash syntax: Typecheck
+PASS workflow Bash syntax: Unit tests
+PASS workflow Bash syntax: Production client and server build
+PASS workflow Bash syntax: Install Playwright Chromium
+PASS workflow Bash syntax: Browser tests
+PASS full SHA syntax: Upload Playwright report
+PASS full SHA syntax: Set up Docker Buildx
+PASS workflow Bash syntax: Build release image
+PASS workflow Bash syntax: Build analytics-enabled smoke image
+PASS workflow Bash syntax: Build analytics-disabled smoke image
+PASS workflow Bash syntax: Resolve Partytown library path
+PASS workflow Bash syntax: Verify analytics-enabled image
+PASS workflow Bash syntax: Verify analytics-disabled image
+PASS workflow Bash syntax: Smoke test the built image
+PASS full SHA syntax: Azure OIDC login as image publisher
+PASS workflow Bash syntax: Log in to ACR with publisher token
+PASS workflow Bash syntax: Tag, push, and resolve immutable digest
+PASS workflow Bash syntax: Verify selected registry image analytics configuration
+PASS workflow Bash syntax: Record non-secret release evidence
+PASS full SHA syntax: Create GitHub App installation token for IaC only
+PASS workflow Bash syntax: Post repository_dispatch evidence payload
+PASS workflow YAML integration.yml
+PASS full SHA syntax: Checkout
+PASS full SHA syntax: Set up Docker Buildx
+PASS workflow Bash syntax: Stage 1 — Build production image
+PASS workflow Bash syntax: Stage 1 — Start container
+PASS workflow Bash syntax: Stage 1 — Wait for container health
+PASS workflow Bash syntax: Stage 1 — Smoke test the container
+PASS workflow Bash syntax: Verify HTTP compression on the production container
+PASS workflow Bash syntax: Collect container logs on failure
+PASS workflow Bash syntax: Tear down
+PASS fixture result disabled
+PASS fixture cleanup ownership disabled
+PASS fixture isolated port disabled
+PASS fixture timeouts disabled
+PASS fixture result enabled
+PASS fixture cleanup ownership enabled
+PASS fixture isolated port enabled
+PASS fixture timeouts enabled
+PASS fixture result disabled-unexpected
+PASS fixture cleanup ownership disabled-unexpected
+PASS fixture isolated port disabled-unexpected
+PASS fixture timeouts disabled-unexpected
+PASS fixture result http-fail
+PASS fixture cleanup ownership http-fail
+PASS fixture isolated port http-fail
+PASS fixture timeouts http-fail
+PASS fixture result transport-fail
+PASS fixture cleanup ownership transport-fail
+PASS fixture isolated port transport-fail
+PASS fixture timeouts transport-fail
+PASS fixture result create-fail
+PASS fixture cleanup ownership create-fail
+PASS fixture isolated port create-fail
+PASS fixture timeouts create-fail
+PASS fixture result start-fail
+PASS fixture cleanup ownership start-fail
+PASS fixture isolated port start-fail
+PASS fixture timeouts start-fail
+PASS registry guard fixture matching source/config
+PASS registry guard fixture wrong source
+PASS registry guard fixture legacy/unlabelled
+PASS registry guard fixture wrong config
+
+170 checks passed. Structural/shell fixture checks only; not live agent, Docker, CI or Azure execution.

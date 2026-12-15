@@ -18,59 +18,13 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 ## Pre-Execution Checks
 
-**Check for extension hooks (before convergence)**:
+Use applicable repository instructions, actual constitution and shared agents-collaboration authority when installed. Resolve the consuming repository and ensure stage-specific write/hook authority before action.
 
-- Check if `.specify/extensions.yml` exists in the project root.
-- If it exists, read it and look for entries under the `hooks.before_converge` key
-- If the YAML cannot be parsed or is invalid, do not skip silently: tell the user that `.specify/extensions.yml` could not be read (include the parser error) and that no hooks were checked, including any mandatory (`optional: false`) hooks registered there, then continue normally
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` → `/speckit-git-commit`.
-- For each executable hook, output the following based on its `optional` flag:
-  - **Optional hook** (`optional: true`):
-
-    ```text
-    ## Extension Hooks
-
-    **Optional Pre-Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
-
-    Prompt: {prompt}
-    To execute: `/{command}`
-    ```
-
-  - **Mandatory hook** (`optional: false`):
-
-    ```text
-    ## Extension Hooks
-
-    **Automatic Pre-Hook**: {extension}
-    Executing: `/{command}`
-    EXECUTE_COMMAND: {command}
-
-    Wait for the result of the hook command before proceeding to the Goal.
-    ```
-
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
-
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently
+Apply the installed [shared hook procedure](../speckit-implement/references/hooks.md) to `before_converge` for this stage. Resolve the target first; if no configuration exists, skip. Pending mandatory hooks block the affected stage, not unrelated authorised work.
 
 ## Goal
 
-Close the gap between what a feature's specification, plan, and tasks call for and what the
-codebase currently implements. Read `spec.md`, `plan.md`, and `tasks.md` as the **sole
-source of intent** (with the constitution as governing constraints), assess the current
-state of the code, determine which requirements, acceptance criteria, plan decisions, and
-existing tasks are unmet, incomplete, or only partially satisfied, and **append each piece
-of remaining work as a new, traceable task** at the bottom of `tasks.md` so that
-`/speckit-implement` can complete it. This command MUST run only after
-`/speckit-implement` has run on the current `tasks.md`, and after `/speckit-tasks` has produced a complete `tasks.md`.
-
-This is **not** a diff tool and does **not** track changes. It assesses the present state
-of the code relative to the feature's artifacts — no git, no branch comparison, no history.
+Assess remaining gaps against the approved feature artifacts and actual candidate after relevant implementation, when needed. Do not require a redundant full convergence pass on every candidate. Coordinator owns remediation, implementation and independent verification. Use existing task/finding IDs where the obligation already exists; append only genuinely new in-scope corrective tasks to tasks.md when authorised. Report material scope/authority conflicts for developer decision. Use actual baseline/revision and attributable existing evidence; a checked task is not proof of completion.
 
 ## Operating Constraints
 
@@ -88,10 +42,11 @@ When the codebase already satisfies everything, the command MUST leave `tasks.md
 
 **Constitution Authority**: The project constitution (`.specify/memory/constitution.md`) is
 **non-negotiable**. Code that violates a MUST principle is the highest-severity finding and
-produces a corresponding remediation task. If the constitution is an unfilled template,
-skip constitution checks gracefully rather than failing.
+requires compliant remediation within authority, or an owner-ratified amendment; never silently bypass it. If the constitution is missing/unfilled, establish whether a ratified policy is mandatory; report unresolved mandatory governance rather than claiming compliance.
 
 ## Execution Steps
+
+Resolve the feature using [feature resolution](../speckit-implement/references/feature-resolution.md). Run the specified prerequisite helper when available/required; if unavailable, verify equivalent underlying prerequisites only where permitted. Do not invent required files or skip binding gates.
 
 ### 1. Initialize Convergence Context
 
@@ -101,9 +56,9 @@ Run `.specify/scripts/bash/check-prerequisites.sh --json --require-spec --requir
 - PLAN = FEATURE_DIR/plan.md
 - TASKS = FEATURE_DIR/tasks.md
 - CONSTITUTION = `.specify/memory/constitution.md` (if present)
-  If `spec.md`, `plan.md`, or `tasks.md` is missing, STOP with a clear, actionable message naming the
-  prerequisite command to run (`/speckit-specify` for a missing spec, `/speckit-plan` for a missing plan,
-  `/speckit-tasks` for missing tasks). Do not produce partial output.
+  If `spec.md`, `plan.md`, or `tasks.md` is required and missing, report the affected prerequisite and name the
+  relevant command to resolve it (`/speckit-specify` for a missing spec, `/speckit-plan` for a missing plan,
+  `/speckit-tasks` for missing tasks). Do not claim complete convergence; independent authorised work may continue.
   For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
 
 ### 2. Load Artifacts (Progressive Disclosure)
@@ -154,7 +109,7 @@ the spec, plan, tasks, and constitution; for corrective task chains, assess the 
 behavior, not superseded implementation details. Check both unmet obligations and
 implementation that contradicts, exceeds, or falls outside the stated intent.
 
-For each item in the intent inventory, inspect the current code in scope and produce a
+For relevant obligations, reuse valid evidence, inspect affected code and produce a
 `Finding` only where there is a gap. Classify every finding by **gap type**:
 
 - **`missing`**: the required work is absent from the code entirely.
@@ -187,7 +142,7 @@ severity, and a short human-readable description with the evidence (the file/are
 
 ### 6. Present the In-Session Findings Summary
 
-Before appending anything, output a compact, severity-graded summary (no file writes yet):
+Before appending anything, identify actual remaining work, affected scope, existing IDs and material blockers. The following report format is optional; no mandatory table:
 
 ## Convergence Findings
 
@@ -205,14 +160,14 @@ Before appending anything, output a compact, severity-graded summary (no file wr
 
 ### 7. Append Convergence Tasks (or report converged)
 
-**If there are one or more actionable findings** (`tasks_appended` outcome):
+**If there are genuinely new, authorised in-scope actionable tasks** (`tasks_appended` outcome):
 
 Append to the **end** of `tasks.md`, per the append contract:
 
 1. Scan all existing task IDs; let `M` be the maximum. Determine the next phase number `N`
    (highest existing phase + 1).
 2. Write a single new section header `## Phase N: Convergence`.
-3. Emit one checklist item per actionable finding, ordered CRITICAL/HIGH first, assigning
+3. Emit one checklist item per genuinely new authorised corrective task, avoiding duplicates of existing tasks/findings, ordered CRITICAL/HIGH first, assigning
    zero-padded IDs `T{M+1:03d}, T{M+2:03d}, …`:
 
    ```markdown
@@ -230,57 +185,21 @@ Append to the **end** of `tasks.md`, per the append contract:
 4. Never reuse or renumber existing IDs. If a prior Convergence phase exists, add a new,
    separately-numbered one below it — do not touch the old one.
 
-**If there are no actionable findings** (`converged` outcome):
+**If there are no actionable findings** (`converged` outcome; unresolved existing findings are not converged):
 
 - Do **not** modify `tasks.md` at all — no empty phase header.
-- Report: **"✅ Converged — the implementation satisfies the spec, plan, and tasks."**
+- Report no remaining gaps observed in the assessed scope; this is not independent approval or final acceptance.
 - Include the summary counts of what was checked.
 
 ### 8. Provide Next Actions (Handoff)
 
 - On `tasks_appended`: state how many tasks were appended under which phase, and recommend
-  running `/speckit-implement` to complete them; note that a follow-up converge
+  routing them to Coordinator (directly or via the `/speckit-implement` entry point); note that a follow-up converge
   run will find fewer or no remaining items.
-- On `converged`: recommend proceeding to review / opening a PR. No further implement pass
-  is needed for this feature's specified scope.
+- On `converged`: return evidence to Coordinator for independent review and required final checks; do not open a PR or assert acceptance.
+- On existing outstanding tasks or material decisions: return their IDs and affected dependency to Coordinator; no duplicate append.
 
 ### 9. Check for extension hooks
 
-After producing the result, check if `.specify/extensions.yml` exists in the project root.
+After finishing the actual authorised work of this stage and before reporting its completion, apply the [shared hook procedure](../speckit-implement/references/hooks.md) to `after_converge`. Mandatory unresolved hooks keep the affected gate pending; optional hooks need no additional approval prompt.
 
-- If it exists, read it and look for entries under the `hooks.after_converge` key
-- If the YAML cannot be parsed or is invalid, do not skip silently: tell the user that `.specify/extensions.yml` could not be read (include the parser error) and that no hooks were checked, including any mandatory (`optional: false`) hooks registered there, then continue normally
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- Report the convergence outcome (`converged` or `tasks_appended`) in-session before listing
-  any hooks, so users can decide whether to run optional follow-up commands.
-- When constructing command invocations from hook command names, replace dots (`.`) with hyphens (`-`). For example, `speckit.git.commit` → `/speckit-git-commit`.
-- For each executable hook, output the following based on its `optional` flag:
-  - **Optional hook** (`optional: true`):
-
-    ```text
-    ## Extension Hooks
-
-    **Optional Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
-
-    Prompt: {prompt}
-    To execute: `/{command}`
-    ```
-
-  - **Mandatory hook** (`optional: false`):
-
-    ```text
-    ## Extension Hooks
-
-    **Automatic Hook**: {extension}
-    Executing: `/{command}`
-    EXECUTE_COMMAND: {command}
-    ```
-
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
-
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently

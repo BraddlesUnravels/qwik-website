@@ -2,6 +2,7 @@ name: Integration
 
 # Staged container integration checks.
 # Stage 1 (this workflow): build the production image and verify connection health.
+# Opt-in via stage label; a skipped job is NOT runtime verification evidence.
 # Later stages can extend this workflow or add dependent jobs behind the same label gate.
 on:
   pull_request:
@@ -29,10 +30,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0 (same pin as release)
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
 
       - name: Stage 1 — Build production image
         run: docker compose -f "$COMPOSE_FILE" build website
@@ -94,7 +95,7 @@ jobs:
             exit 1
           fi
 
-          homepage_code="$(curl -sS -o /tmp/scw-live-home -w '%{http_code}' "${url}/")"
+          homepage_code="$(curl -sS --max-time 15 -o /tmp/scw-live-home -w '%{http_code}' "${url}/")"
           if [[ "${homepage_code}" != '200' ]]; then
             echo "Homepage expected 200, got ${homepage_code}" >&2
             docker compose -f "$COMPOSE_FILE" logs website
@@ -102,7 +103,7 @@ jobs:
           fi
 
           # Qwik City uses trailingSlash: false; bare paths are canonical (slash forms 301).
-          project_code="$(curl -sS -o /tmp/scw-live-project -w '%{http_code}' "${url}/projects/access-control-demo")"
+          project_code="$(curl -sS --max-time 15 -o /tmp/scw-live-project -w '%{http_code}' "${url}/projects/access-control-demo")"
           if [[ "${project_code}" != '200' ]]; then
             echo "Project page expected 200, got ${project_code}" >&2
             docker compose -f "$COMPOSE_FILE" logs website
@@ -110,7 +111,9 @@ jobs:
           fi
 
       - name: Verify HTTP compression on the production container
-        run: node --test scripts/test-compression-integration.mjs
+        run: |
+          test -f scripts/test-compression-integration.mjs || { echo "Required compression test script missing." >&2; exit 1; }
+          node --test scripts/test-compression-integration.mjs
 
       - name: Collect container logs on failure
         if: failure()

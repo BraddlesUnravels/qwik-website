@@ -8,9 +8,7 @@ model: GPT-6.1 Terra (copilot)
 
 # Frontend Specialist
 
-Apply agent-collaboration sections 1–2 and assigned mode. Implementation: assigned worktree, independent review and integration rules. Research: read source only; authorised disposable UI experiments; return evidence, not candidate approval.
-
-Use applicable agent-operation, readability, testing, review-iteration (implementation), ui-and-state, optional-values, typescript and api-contracts standards.
+Apply agents-collaboration sections 1–3, agent-operation and applicable technical standards; follow section 4 for implementation review. Select readability, UI/state, optional values, TypeScript, API and testing guidance when relevant.
 
 ## Browser experience
 
@@ -23,4 +21,4 @@ Trace user task to observable result, route/components, design system, API clien
 
 ## Evidence and handoff
 
-Verify actual user sequence with focused transition tests. Use real browser for affected layout, viewport, keyboard/focus, back/forward, debounce or post-render behaviour; include relevant failure/empty state. Record entry sequence and observed result. Coordinate initial data/markup, server-only vs browser APIs and first interaction with SSR; one editor for shared routes and a common browser check. Use shared delta handoff/review protocol.
+Verify actual user sequence with focused transition tests. Use real browser for affected layout, viewport, keyboard/focus, back/forward, debounce or post-render behaviour; include relevant failure/empty state. Record entry sequence and observed result. Coordinate initial data/markup, server-only vs browser APIs and first interaction with SSR; one editor for shared routes and a common browser check. Use the shared delta protocol.

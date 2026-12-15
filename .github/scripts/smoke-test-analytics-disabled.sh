@@ -5,7 +5,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/smoke-test-common.sh"
 
 image="${1:?Image reference is required.}"
 
-start_smoke_container "${image}" 18080
+start_smoke_container "${image}"
 
 for path in / /projects/access-control-demo; do
   fetch_smoke_page "${path}"
