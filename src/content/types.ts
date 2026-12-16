@@ -36,11 +36,33 @@ export type ProjectMedia = {
   autoPlay?: boolean;
 };
 
+export type ProjectImagePair = {
+  desktop: ProjectImage;
+  mobile: ProjectImage;
+};
+
+export type ProjectMobileMedia =
+  | { type: "image"; image: ProjectImage }
+  | { type: "video"; video: ProjectMedia };
+
+export type ProjectImageSource = OptimizedImage & { fullSrc?: string };
+
+export type ProjectResponsiveDiagram = {
+  mobile: ProjectImageSource;
+  desktop: ProjectImageSource;
+  alt: string;
+  caption: string;
+  tone?: ProjectImage["tone"];
+};
+
 export type ProjectSubsection = {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
   steps?: string[];
+  images?: ProjectImage[];
+  videos?: ProjectMedia[];
+  imageLayout?: "steps";
 };
 
 export type ProjectSection = {
@@ -51,6 +73,8 @@ export type ProjectSection = {
   images?: ProjectImage[];
   videos?: ProjectMedia[];
   additionalVideos?: ProjectMedia[];
+  mobileMedia?: ProjectMobileMedia;
+  responsiveDiagram?: ProjectResponsiveDiagram;
 };
 
 export type Project = {
@@ -63,6 +87,7 @@ export type Project = {
   featured: boolean;
   metrics: ProjectMetric[];
   images?: ProjectImage[];
+  imagePair?: ProjectImagePair;
   videos?: ProjectMedia | ProjectMedia[];
   sections: ProjectSection[];
   technologies: ProjectMetric[];

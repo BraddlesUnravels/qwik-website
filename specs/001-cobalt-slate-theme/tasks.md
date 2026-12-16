@@ -26,7 +26,7 @@ Check off only after implementation and verification against the actual candidat
 - [x] T011 Check all viewports/keyboard/focus/contrast/targets, actual image/video fallback and long content; compare screenshots to reference without imported content.
 - [x] T012 Smoke every route, unknown project, About alias actual behavior, links/metadata/content/media. Run focused checks and record baseline vs new failures.
 - [x] T013 Audit diff against preservation boundaries (font properties, package/runtime/deployment/analytics/SEO, content except four hrefs); resolve in-scope findings.
-- [x] T014 Record phase status, screenshot/evidence paths, SC mapping and unresolved findings; hand to 002. Integrated CI/independent review still pending.
+- [x] T014 Record phase status, screenshot/evidence paths, SC mapping and unresolved findings; hand to 002. Integrated CI passed and the exact final revision received independent approval.
 
 Evidence and outstanding verification: `tmp/refresh-evidence/001/notes.md`. Unchecked tasks retain outstanding evidence or review.
 

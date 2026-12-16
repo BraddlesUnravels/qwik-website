@@ -15,8 +15,7 @@ export default {
   title: "New site · More leads captured",
   description: `
     I replaced WordPress with Qwik and connected enquiries to HubSpot,
-    helping the business record nearly a third more leads without increasing
-    campaign activity.
+    helping the business record more leads without increasing campaign activity.
   `,
   introduction: `
     A month into rebuilding Inside Edge’s public website, I gave the board
@@ -46,11 +45,11 @@ export default {
       label: "Lighthouse Score",
       value: "3 x 100%",
       description:
-        "Performance, Accessibility and Best Practices all scored 100.",
+        "Performance, Accessibility and Best Practices all scored 100 in testing.",
     },
     {
       label: "Recorded daily leads",
-      value: "Incresed ~1/4",
+      value: "Increased",
       description:
         "Existing demand became visible without additional campaign activity.",
     },
@@ -157,8 +156,8 @@ export default {
           Accessibility and Best Practices.
         `,
         `
-          Inside Edge recorded an avergae increase of ~25% in lead capture without
-          increasing campaign activity. Staff reported far fewer complaints
+          Inside Edge recorded more leads without increasing campaign activity.
+          Staff reported far fewer complaints
           from people who had asked to be contacted and never heard back.
           Sales managers also had a more complete lead count to work from
           when setting targets.

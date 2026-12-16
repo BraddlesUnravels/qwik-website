@@ -6,6 +6,7 @@ import {
   useOn,
   useSignal,
   useTask$,
+  useVisibleTask$,
   type NoSerialize,
   type QRL,
   type Signal,
@@ -31,6 +32,7 @@ export type MediaPlayerProps = {
     label: string;
     default?: boolean;
   }>;
+  inDisclosure?: boolean;
 };
 
 type NativeVideoProps = MediaPlayerProps & {
@@ -52,7 +54,8 @@ const NativeVideo = (props: NativeVideoProps) => (
     poster={props.poster}
     width={props.width}
     height={props.height}
-    controls={!props.autoPlay}
+    controls={!props.autoPlay || props.inDisclosure}
+    data-disclosure-video={props.inDisclosure ? "" : undefined}
     playsInline
     preload="none"
     muted={props.autoPlay || props.muted}
@@ -106,6 +109,45 @@ const AutoPlayVideo = component$<NativeVideoProps>((props) => {
     }
     cleanup(() => disconnect.value?.());
   });
+
+  return NativeVideo(props);
+});
+
+// Disconnect on close so an automatic pause is not mistaken for a viewer's
+// manual pause when the same video is revealed again.
+export function connectDisclosureAutoplay(video: HTMLVideoElement): () => void {
+  const details = video.closest("details");
+  if (!details) return connectMediaAutoplay(video);
+
+  let disconnect: (() => void) | undefined;
+  const update = () => {
+    if (details.open) {
+      disconnect ??= connectMediaAutoplay(video);
+    } else {
+      disconnect?.();
+      disconnect = undefined;
+      video.pause();
+    }
+  };
+  details.addEventListener("toggle", update);
+  update();
+  return () => {
+    details.removeEventListener("toggle", update);
+    disconnect?.();
+  };
+}
+
+const DisclosureAutoPlayVideo = component$<NativeVideoProps>((props) => {
+  // The closed disclosure may never emit qvisible, so observe it from load.
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(
+    ({ cleanup }) => {
+      if (props.videoRef.value) {
+        cleanup(connectDisclosureAutoplay(props.videoRef.value));
+      }
+    },
+    { strategy: "document-ready" },
+  );
 
   return NativeVideo(props);
 });
@@ -180,7 +222,14 @@ export const MediaPlayer = component$<MediaPlayerProps | undefined>((props) => {
     props: NativeVideoProps & { captionId: string },
   ) => {
     const { captionId, onError$ } = props;
-    return props.autoPlay ? (
+    return props.autoPlay && props.inDisclosure ? (
+      <DisclosureAutoPlayVideo
+        key={props.src}
+        {...props}
+        describedBy={props.caption ? captionId : undefined}
+        onError$={onError$}
+      />
+    ) : props.autoPlay ? (
       <AutoPlayVideo
         key={props.src}
         {...props}
@@ -225,6 +274,22 @@ export const MediaPlayer = component$<MediaPlayerProps | undefined>((props) => {
       class={["mt-4 mb-4 max-w-full min-w-0 touch-auto", props.class].join(" ")}
     >
       <MediaPlayerByType {...nativeProps} captionId={captionId} />
+
+      {/* Without JS, closing details cannot pause an inline video. */}
+      {props.inDisclosure && (
+        <>
+          <noscript>
+            <style dangerouslySetInnerHTML="video[data-disclosure-video] { display: none; } a[data-disclosure-fallback] { display: block; }" />
+          </noscript>
+          <a
+            href={props.src}
+            data-disclosure-fallback
+            class="text-ink-soft hidden underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            Open recording to play
+          </a>
+        </>
+      )}
 
       <MediaCaption {...props} captionId={captionId} />
 

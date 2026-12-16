@@ -53,6 +53,19 @@ export const projectSummaries = [
     ],
   },
   {
+    ...content.financialSql,
+    priority: 0.8,
+    changeFreq: "weekly",
+    category: "Legacy modernisation",
+    title: "Financial SQL · On-Demand Balances",
+    description: `
+      I untangled more than 12,000 lines of financial SQL so
+      customers and staff could get a current balance on demand.
+    `,
+    featured: true,
+    evidence: ["12,000+ lines of SQL", "Financial SQL"],
+  },
+  {
     ...content.aca,
     priority: 1,
     changeFreq: "weekly",
@@ -91,19 +104,6 @@ export const projectSummaries = [
     evidence: ["4 shared identities", "Azure Key Vault"],
   },
   {
-    ...content.financialSql,
-    priority: 0.8,
-    changeFreq: "weekly",
-    category: "Legacy modernisation",
-    title: "Financial SQL · On-Demand Balances",
-    description: `
-      I untangled more than 12,000 lines of financial SQL so 
-      customers and staff could get a current balance on demand
-    `,
-    featured: false,
-    evidence: ["12,000+ lines of SQL", "Financial SQL"],
-  },
-  {
     ...content.siteRebuild,
     priority: 1,
     changeFreq: "weekly",
@@ -115,7 +115,7 @@ export const projectSummaries = [
       enquiries and who would follow up.
   `,
     featured: true,
-    evidence: ["Captured leads ↑~33%", "3 x 100 Lighthouse"],
+    evidence: ["More leads recorded", "3 x 100 Lighthouse"],
   },
   {
     ...content.integration,
@@ -124,10 +124,12 @@ export const projectSummaries = [
     category: "Business systems integration",
     title: "Lead to lease · Where did the leads go?",
     description: `
-      Leads vanished from reports before quoting. I linked three systems so staff could track each enquiry through to lease settlement.
+      I connected a CRM, quoting tool and lease platform so staff could track
+      enquiries through to settlement with less duplicate entry. The refinance
+      process was associated with a reported retention increase of nearly one-third.
     `,
     featured: false,
-    evidence: ["Torque", "QuoteCore", "LeaseCore"],
+    evidence: ["Workflow mapping", "Linked quotes", "Refinance visibility"],
   },
   {
     ...content.migration,
@@ -146,9 +148,9 @@ export const projectSummaries = [
     category: "Application security",
     title: "Step-up auth · Extra checks only when needed",
     description:
-      "Customers browse as usual. For sensitive changes, I built an API check that requires a fresh code.",
+      "I built an API-enforced identity check that lets customers continue supported sensitive actions in the portal.",
     featured: false,
-    evidence: ["6-digit code", "SMS delivery", "5 minutes approval window"],
+    evidence: ["API enforcement", "Pending action preserved", "Session-bound"],
   },
   {
     ...content.ransomware,
@@ -157,14 +159,11 @@ export const projectSummaries = [
     category: "Incident response",
     title: "Ransomware recovery · Back online by morning",
     description: `
-      A ransom note appreared on a workstation screen. I isolated the network, and led network recovery workstation rebuild.
+      I helped contain a ransomware incident and restored network and staff devices
+      while the IT manager recovered servers and databases.
     `,
     featured: false,
-    evidence: [
-      "Crital Incident",
-      "Parallel workstreams",
-      "Incident Investigation",
-    ],
+    evidence: ["Containment", "Parallel recovery", "Staff security training"],
   },
   {
     ...content.approach,

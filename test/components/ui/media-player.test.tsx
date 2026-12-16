@@ -22,6 +22,32 @@ const SourceChangingPlayer = component$(() => {
 
 describe("MediaPlayer SSR", () => {
   it.each([false, true])(
+    "should provide native controls and a no-script fallback in a disclosure when autoplay=%s",
+    async (autoPlay) => {
+      const { html } = await renderToString(
+        <MediaPlayer
+          src="/any.mp4"
+          title="Workflow"
+          autoPlay={autoPlay}
+          inDisclosure
+        />,
+        {
+          containerTagName: "div",
+          symbolMapper: (name) => [name, "/test-qrl.js"],
+        },
+      );
+      const video = html.match(/<video\b[^>]*>/)?.[0] ?? "";
+      expect(video).toContain("controls");
+      expect(video.toLowerCase()).not.toMatch(/\sautoplay(?:[\s=>]|$)/);
+      expect(html.match(/<video\b/g)).toHaveLength(1);
+      expect(html).toMatch(/<noscript\b/);
+      expect(html).toContain("video[data-disclosure-video]");
+      expect(html).toContain('href="/any.mp4"');
+      expect(html).toContain("Open recording to play");
+    },
+  );
+
+  it.each([false, true])(
     "should keep autoplay=%s behind a browser preference check",
     async (autoPlay) => {
       const { html } = await renderToString(
@@ -52,6 +78,7 @@ describe("MediaPlayer SSR", () => {
       expect(video).toContain('height="1736"');
       expect(video).toContain("object-contain");
       expect(html).toContain("Mobile demo");
+      expect(html).not.toMatch(/<noscript\b/);
       expect(/\son:qvisible\s*=/.test(video)).toBe(autoPlay);
     },
   );

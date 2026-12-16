@@ -35,8 +35,9 @@ export default component$(() => {
               replaced.
             </Typography>
             <Typography tone="soft">
-              In either case, I make the trade-offs visible and keep the result
-              tied to a customer, security or operational need.
+              In either case, I explain the trade-offs to stakeholders and
+              support the result in production, keeping it tied to a customer,
+              security or operational need.
             </Typography>
           </div>
         </div>

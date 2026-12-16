@@ -4,41 +4,41 @@ export default {
   slug: "tqe-legacy-integration",
   path: "/projects/tqe-legacy-integration/",
   category: "Business systems integration",
-  title: "Connecting the lead-to-lease journey across three systems",
+  title: "Lead to lease · Where did the leads go?",
   description: `
-      I inherited a thinly documented CRM and built practical connections 
-      to a legacy desktop quoting tool and a legacy lease-management platform.
+      I connected a CRM, quoting tool and lease platform so staff could track
+      enquiries through to settlement with less duplicate entry. The refinance
+      process was associated with a reported retention increase of nearly one-third.
     `,
   introduction: `
-      Customer information started in Torque CRM, then re-entered into QuoteCore 
-      to prepare a quote that eventually reached LeaseCore if & when the lease settled. 
+      Customer information started in the CRM, then was re-entered into QuoteCore
+      to prepare a quote that eventually reached LeaseCore if the lease settled.
       Each hand-off created another opportunity for lost leads, inconsistent records and incomplete reporting.
     `,
-  featured: true,
+  featured: false,
   metrics: [
     {
-      label: "System Isolation",
+      label: "System isolation",
       value: "Critical systems",
-      description:
-        "Torque, QuoteCore and LeaseCore, each is isolated from the next",
+      description: "The CRM, QuoteCore and LeaseCore had separate workflows.",
     },
     {
-      label: "Reporting and Data",
+      label: "Reporting and data",
       value: "Tracing the data",
       description:
-        "Tracking data across isolated systems, identifing where data comes from and where it going",
+        "Tracing where data came from and how it moved across the systems.",
     },
     {
-      label: "Leeking or lost Data",
-      value: "Untracked Data",
+      label: "Lost data",
+      value: "Untracked data",
       description:
-        "No need for a reporting overhaul. Staff working arounded difficult systems manually accounted for gaps",
+        "Staff worked around difficult systems, leaving gaps in reporting.",
     },
     {
       label: "Adoption of changes",
-      value: "Align Incentives",
+      value: "Align incentives",
       description:
-        "Aligning the staff incentives with the new workflow. By incentivising the right actions, adoption improved",
+        "Aligning staff incentives with the new workflow improved adoption.",
     },
   ],
   sections: [
@@ -49,10 +49,10 @@ export default {
           I inherited PipelineAxis with very little useful documentation. Users across sales, marketing, 
           operations and management depended on three separate systems that shared an SQL Server instance 
           but not a coherent customer workflow. Sales agents and management frequently bypassed PipelineAxis 
-          and entered details directly into QuoteCore, teams & departments coordinated hand-offs through shared email 
-          inboxes, MS Teams channels and other ad-hoc communication. These factors combined with the fact that none 
-          of these systems passed identifiers to the others, it was virtually impossible to track leads, and reports 
-          to be inaccurate. There was no reliable way to follow an enquiry through to a settled lease reliably
+          and entered details directly into QuoteCore. Teams coordinated hand-offs through shared email
+          inboxes, MS Teams channels and other ad-hoc communication. None of the systems passed identifiers
+          to the others, so reports were inaccurate and there was no reliable way to follow an enquiry
+          through to a settled lease.
         `,
       ],
     },
@@ -63,7 +63,7 @@ export default {
           I traced the actual workflows with staff, mapped where each system stored and changed records, 
           developed the CRM-side integrations and worked with the IT manager, who owned QuoteCore and 
           coordinated the disabling of direct quote entry into QuoteCore. These acted as guardrails 
-          supporting the intented business workflow; I did not replace all three platforms; 
+          supporting the intended business workflow. I did not replace all three platforms;
           I connected the steps the business needed while leaving their critical existing operations intact.
         `,
       ],
@@ -101,7 +101,7 @@ export default {
               new integration along with the necessary backend logic to handle the quote creation and retrieval process.
               The IT manager added the corresponding QuoteCore procedure, lead reference linkage and restriction on 
               manual quote creation. An agent could now create a quote from a PipelineAxis lead and receive its new 
-              quote ID back in the agents UI.
+              quote ID back in the agent's interface.
             `,
           ],
         },
@@ -122,7 +122,7 @@ export default {
       paragraphs: [
         `
           The business could trace a lead through quote creation and into the settled lease management system 
-          and with less manual duplicate data entry. The refinance process made upcoming customer contacts visible 
+          with less manual duplicate data entry. The refinance process made upcoming customer contacts visible
           and was associated with a reported increase in retention of nearly one-third.
         `,
         `

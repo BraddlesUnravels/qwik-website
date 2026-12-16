@@ -1,5 +1,9 @@
 import type { Project } from "../types";
 import { projectVideos } from "../project-media";
+import AutoDashMobileLogin from "~/media/autodash/imgs/AutoDash-Mobile-Login.png?w=240;400&format=webp&quality=80&withoutEnlargement&as=img";
+import AutoDashMobileLoginFull from "~/media/autodash/imgs/AutoDash-Mobile-Login.png?url&no-inline";
+import ReimbursementHistoryMobile from "~/media/autodash/imgs/Reimb_History_Mobile(redacted).png?w=240;400&format=webp&quality=80&withoutEnlargement&as=img";
+import ReimbursementHistoryMobileFull from "~/media/autodash/imgs/Reimb_History_Mobile(redacted).png?url&no-inline";
 import LegacyApplHome from "~/media/legacy-portal/legacy-portal-account-home.png?w=640;960;1280;1600&format=webp&quality=80&withoutEnlargement&as=img";
 import LegacyApplHomePath from "~/media/legacy-portal/legacy-portal-account-home.png?url&no-inline";
 
@@ -125,6 +129,22 @@ export default {
               tyres. This made it easier to understand how much remained in
               each part of their annual vehicle budget.
             `,
+          ],
+          imageLayout: "steps",
+          images: [
+            {
+              ...AutoDashMobileLogin,
+              fullSrc: AutoDashMobileLoginFull,
+              alt: "AutoDash mobile sign-in screen with email and password fields and multi-factor authentication steps.",
+              caption:
+                "The mobile sign-in screen guides customers through authentication.",
+            },
+            {
+              ...ReimbursementHistoryMobile,
+              fullSrc: ReimbursementHistoryMobileFull,
+              alt: "AutoDash mobile reimbursement history showing submitted expenses.",
+              caption: "A mobile view of submitted reimbursement history.",
+            },
           ],
         },
         {

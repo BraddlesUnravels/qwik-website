@@ -105,7 +105,7 @@ describe("ProjectSection", () => {
   });
 
   describe("StatCard", () => {
-    it("should keep the metric value as a styled span in its definition", async () => {
+    it("should render the metric value and description in its definition", async () => {
       const { screen, render } = await createDOM();
       await render(
         <dl>
@@ -115,8 +115,9 @@ describe("ProjectSection", () => {
         </dl>,
       );
       const value = screen.querySelector("dd > span");
+      expect(screen.querySelector("dt")?.textContent).toBe("Metric");
       expect(value?.textContent).toBe("42");
-      expect(value?.classList.contains("text-xl")).toBe(true);
+      expect(screen.querySelector("dd > p")?.textContent).toBe("Detail");
       expect(
         screen.querySelector("dd > p")?.classList.contains("text-accent"),
       ).toBe(true);
