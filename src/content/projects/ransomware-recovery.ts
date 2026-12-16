@@ -4,18 +4,18 @@ export default {
   slug: "ransomware-recovery",
   path: "/projects/ransomware-recovery",
   category: "Incident response",
-  title: "Restoring critical systems after a ransomware incident",
+  title: "Ransomware recovery · Back online by morning",
   description: `
-    I handled initial containment and recovery, helped investigate a likely source of
-    exposed database credentials, and introduced security awareness and threat reporting.
+    I helped contain a ransomware incident and restored network and staff devices
+    while the IT manager recovered servers and databases.
   `,
   introduction: `
     In March 2024, a ransomware incident disrupted three business-critical applications and
     their databases. I handled initial containment, led network and workstation restoration,
-    and worked with an external specialist on the subsequent investigation. We identified 8Base
-    ransomware and later found a likely source of exposed database credentials in a legacy desktop
-    application. My follow-up work established security training and a reporting channel for
-    suspicious emails, and I gained authority to begin moving on-premises infrastructure to Azure.
+    while the IT manager restored servers and databases. I worked with an external specialist
+    on the subsequent investigation. My follow-up work established security training and a
+    reporting channel for suspicious emails, and I gained authority to begin moving on-premises
+    infrastructure to Azure.
   `,
   featured: false,
   metrics: [
@@ -27,12 +27,12 @@ export default {
     {
       label: "Recovery responsibility",
       value: "Network & PCs",
-      description: "Owned all network divice & workstation recovery",
+      description: "Led network and workstation recovery.",
     },
     {
-      label: "Critical service",
-      value: "Next Morning",
-      description: "Restored the critial business services.",
+      label: "Critical services",
+      value: "Next morning",
+      description: "The team restored critical business services.",
     },
     {
       label: "Wider recovery",
@@ -88,25 +88,18 @@ export default {
           ],
         },
         {
-          title: "Investigate the intrusion and the likely credential exposure",
+          title: "Investigate the intrusion and a credential exposure",
           paragraphs: [
             `
               Following the recovery, I worked with an external incident-response specialist to
-              investigate how the attack unfolded. We identified the ransomware as 8Base, a variant
-              of the Phobos ransomware family, and traced the likely initial entry point to a
-              malicious email attachment received from a compromised partner financier.
+              investigate how the attack unfolded. The available evidence did not establish
+              the route the attackers used to obtain database credentials.
             `,
             `
-              The investigation also uncovered a significant vulnerability in PackEdge, our locally
-              installed quoting application. Its compiled executable contained database credentials
-              in readable plaintext. Because PackEdge connected directly to the database, we identified
-              this as the most likely source of the credentials used by the attackers to access our databases.
-            `,
-            `
-              However, the available logs and memory dumps did not provide sufficient evidence to confirm
-              that the attackers had obtained the credentials from PackEdge. The finding nevertheless
-              exposed a serious security weakness, and required that the application’s owner remediate 
-              the vulnerability.
+              The investigation uncovered a credential-exposure weakness in a locally installed
+              quoting application. Available logs and memory dumps did not confirm whether
+              attackers had obtained credentials from it. The weakness needed to be addressed
+              regardless of its role in the incident.
             `,
           ],
         },
@@ -114,9 +107,8 @@ export default {
           title: "Turn the investigation into practical prevention",
           paragraphs: [
             `
-              I required the owner of PackEdge to address the plaintext database credentials bundled
-              with the installed client. I also asked the IT manager to strengthen email scanning and
-              threat detection in our Microsoft environment. Those were separate remediation requests;
+              I asked the application owner to address the exposed credentials. I also asked the IT manager
+              to strengthen email scanning and threat detection in our Microsoft environment. Those were separate remediation requests;
               my role was to identify the risks and press for them to be addressed.
             `,
             `
@@ -159,9 +151,9 @@ export default {
           My contribution covered initial containment, evidence preservation, network and workstation
           restoration, investigation, security-awareness training and the new threat-reporting process.
           The IT manager remained responsible for server and database restoration. The investigation
-          identified a likely initial email entry point and a separate, plausible source of database
-          credential exposure. The intrusion and investigation led to my being authorised to start 
-          moving on-premises infrastructure to Azure.
+          exposed a credential weakness without confirming whether it was used in the attack.
+          The intrusion and investigation led to my being authorised to start moving on-premises
+          infrastructure to Azure.
         `,
       ],
     },
@@ -183,8 +175,7 @@ export default {
     },
     {
       label: "Investigation",
-      value:
-        "External incident-response support, 8Base / Phobos identification, compiled-client examination",
+      value: "External incident-response support, compiled-client examination",
     },
     {
       label: "Follow-up",

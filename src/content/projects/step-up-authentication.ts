@@ -1,19 +1,22 @@
 import type { Project } from "../types";
 import BankingDesktop from "~/media/autodash/imgs/Bank_Account_Page_Desktop(redacted).png?w=640;960;1280;1600&format=webp&quality=80&withoutEnlargement&as=img";
 import StepUpFlow from "~/media/diagrams/step-up-selected-action.svg?url&no-inline";
+import StepUpFlowDesktop from "~/media/diagrams/step-up-selected-action-desktop.svg?url&no-inline";
 import BankingDesktopFull from "~/media/autodash/imgs/Bank_Account_Page_Desktop(redacted).png?url&no-inline";
 
 export default {
   slug: "step-up-authentication",
   path: "/projects/step-up-authentication",
   category: "Application security",
-  title: "Step-up authentication without interrupting routine portal use",
+  title: "Step-up auth · Extra checks only when needed",
   description:
-    "I added fresh identity checks to sensitive customer actions and enforced them at the API, not just in the React interface.",
+    "I built an API-enforced identity check that lets customers continue supported sensitive actions in the portal.",
   introduction: `
-    Signing in with MFA establishes a session; it does not guarantee that the same 
-    person is still present when an account holder later downloads sensitive documents or changes recovery details. 
-    I designed a second check for actions where a compromised session would have greater consequences.
+    Signing in with MFA establishes a session; it does not guarantee that the same
+    person is still present when an account holder later downloads sensitive documents
+    or changes recovery details. I designed a second check for higher-consequence
+    actions so customers could make supported changes themselves without requiring
+    a fresh challenge for routine portal use.
     `,
   featured: false,
   images: [
@@ -30,23 +33,22 @@ export default {
       label: "Approval window",
       value: "5 minutes",
       description:
-        "The approval lasts 5 minutes. Allowing consecutive actions within that window.",
+        "Approval can cover further protected actions within the same session and window.",
     },
     {
       label: "Challenge",
       value: "6-digit code",
-      description:
-        "Verifies identity for sensitive actions, never trust the session has not been compromised",
+      description: "Checks identity again before a sensitive action.",
     },
     {
-      label: "Server Enforcement",
+      label: "Server enforcement",
       value: "Middleware",
       description:
-        "Middelware does not trust client data, it checks the server side session for user identity.",
+        "Checks approval against server-side session state before the action runs.",
     },
     {
       label: "Client flow",
-      value: "Hold - Resume",
+      value: "Hold and resume",
       description:
         "Holds the action as pending until verification, then the client resumes the action.",
     },
@@ -73,18 +75,24 @@ export default {
     },
     {
       title: "How it worked",
-      images: [
-        {
+      responsiveDiagram: {
+        mobile: {
           src: StepUpFlow,
           fullSrc: StepUpFlow,
           w: 700,
           h: 1732,
-          tone: "diagram",
-          alt: "Selected profile or banking action held for a six-digit challenge, followed by server checks before the business handler.",
-          caption:
-            "The selected profile and banking flow holds the action during verification. The server checks route coverage, session proof and expiry before the business handler runs.",
         },
-      ],
+        desktop: {
+          src: StepUpFlowDesktop,
+          fullSrc: StepUpFlowDesktop,
+          w: 1460,
+          h: 650,
+        },
+        tone: "diagram",
+        alt: "Selected profile or banking action held for a six-digit challenge, followed by server checks before the business handler.",
+        caption:
+          "The selected profile and banking flow holds the action during verification. The server checks route coverage, session proof and expiry before the business handler runs.",
+      },
       subsections: [
         {
           title: "Classify protected requests on the server",
@@ -135,8 +143,8 @@ export default {
       paragraphs: [
         `
         Sensitive operations gained a fresh, server-enforced check while normal use remained uninterrupted.
-        Customers did not need to refill a form after completing the challenge.
-        I validated the intended success and denial paths through structured manual and integration testing. 
+        Customers could complete supported account changes in the portal without refilling their forms after verification.
+        I checked the intended success and denial paths through structured manual and integration testing.
         `,
       ],
     },
@@ -154,7 +162,7 @@ export default {
     },
     {
       label: "Testing",
-      value: "Indepentant unit tests, staged integration tests",
+      value: "Independent unit tests, staged integration tests",
     },
   ],
   related: [

@@ -6,8 +6,8 @@ export default {
   category: "How I work",
   title: "What sales leadership taught me about building software",
   description: `
-      I use operational questions, workflow mapping and commercial context to work out 
-      what software actually needs to change and how it will be adopted by users.
+      I use operational questions, workflow mapping and commercial context to work out
+      what software actually needs to change.
     `,
   introduction: `
       My earlier sales-management experience helps me distinguish a requested feature from the underlying problem. 
@@ -59,7 +59,7 @@ export default {
         `,
         `
           I mapped those real workflows with department heads, including where each report obtained its data. 
-          Where needed I stepped through the entry fields in each system where data being captured impacted reporting outcomes.
+          Where needed, I stepped through the entry fields in each system to see how captured data affected reporting.
           The reports were largely showing the records they had recorded; the missing records and unlinked 
           stages were the more important problem.
         `,
@@ -84,8 +84,8 @@ export default {
           paragraphs: [
             `
               Marketing needed to identify the customer’s employer, but a public dropdown of all 
-              client companies would have exposed a commercially sensitive client list or forcing 
-              customners to enter thier work email addresses. 
+              client companies would have exposed a commercially sensitive client list; requiring
+              work email addresses would have removed the option to use a personal address.
               The balance was between data quality and privacy. I changed the workflow to request a work email 
               to support automatic company matching on domain, while still accepting personal addresses; 
               the agent supplied an employer when no reliable match was available.
@@ -97,7 +97,7 @@ export default {
           paragraphs: [
             `
               I worked with the QuoteCore system owner so agents could create linked quotes directly from PipelineAxis 
-              leads then have the linked QuoteCore record automatically open on thier screen. 
+              leads and have the linked QuoteCore record automatically open on their screen.
               This enabled marketing to follow lead outcomes while reducing duplicated work for sales.
             `,
           ],
@@ -109,8 +109,7 @@ export default {
       paragraphs: [
         `
           Sales could enter the core information once and see a clearer connection between complete records and commission tracking. 
-          Marketing gained better visibility of lead origins and associated companies. These changes addressed roughly 98% of the 
-          reporting issues related to lead origin and employer matching; this demonstrates the effectiveness of the workflow improvements.
+          Marketing gained better visibility of lead origins and associated companies.
         `,
         `
           The wider lesson is practical: before building the requested fix, find out how people actually perform the work 

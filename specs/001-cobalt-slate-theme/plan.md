@@ -1,6 +1,6 @@
 # Implementation plan — Cobalt Slate Gold / portfolio
 
-**Pending.** Read [spec](spec.md), [tasks](tasks.md), [quickstart](quickstart.md), and [launch runbook](../../START-HERE.md). Target `qwik-website`: Qwik/City 1.20.0, Tailwind CSS 4, Bun 1.3.12 in supplied package manifest. Reconfirm live repo. No new dependencies, font or framework upgrades.
+**Completed.** Implemented on the portfolio; verify against [spec](spec.md), [tasks](tasks.md), and recorded evidence. Target `qwik-website`: Qwik/City 1.20.0, Tailwind CSS 4, with the manifest-pinned Bun 1.3.12 toolchain. No new dependencies, font or framework upgrades.
 
 ## Reference and token mapping
 

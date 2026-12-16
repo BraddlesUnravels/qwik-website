@@ -1,67 +1,42 @@
 import { component$ } from "@builder.io/qwik";
+import type { ProjectSection as SectionData } from "~/content/types";
 import { ProjectImages } from "../image-list";
 import { ProjectMediaList } from "../media-list";
-import { Typography } from "../typography";
-import type {
-  ProjectSection as SectionData,
-  ProjectSubsection as SubsectionData,
-} from "~/content/types";
+import { MobileMediaLayout } from "../project-display/mobile-media-layout";
+import { ResponsiveDiagram } from "../project-display/responsive-diagram";
+import { BulletPoint, Subsection } from "../project-display/subsection";
 
-// TODO: break up into smaller components
+const SectionContent = component$<{ section: SectionData }>(({ section }) => (
+  <>
+    {section.paragraphs?.map((paragraph) => (
+      <p key={paragraph} class="text-ink-soft mt-5 text-base first:mt-0">
+        {paragraph}
+      </p>
+    ))}
 
-const BulletPoint = () => (
-  <span
-    aria-hidden="true"
-    class="bg-brand mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full"
-  />
-);
+    {section.bullets?.length ? (
+      <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+        {section.bullets.map((item) => (
+          <li
+            key={item}
+            class="text-ink-soft border-overlay-ink/8 bg-overlay-ink/3 rounded-xl border p-4 text-sm"
+          >
+            <BulletPoint />
+            {item}
+          </li>
+        ))}
+      </ul>
+    ) : null}
 
-const Subsection = component$<{ subsection: SubsectionData }>(
-  ({ subsection }) => (
-    <section class="border-brand/35 border-l pl-5 sm:pl-7">
-      <Typography
-        as="h3"
-        class="font-display text-xl font-semibold tracking-[-0.02em]"
-      >
-        {subsection.title}
-      </Typography>
-
-      {subsection.paragraphs?.map((paragraph) => (
-        <p key={paragraph} class="text-ink-soft mt-4 text-base">
-          {paragraph}
-        </p>
-      ))}
-
-      {subsection.bullets?.length && (
-        <ul class="mt-5 grid gap-3">
-          {subsection.bullets.map((item) => (
-            <li key={item} class="text-ink-soft flex gap-3 text-base">
-              <BulletPoint />
-              <Typography as="span" tone="soft">
-                {item}
-              </Typography>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {subsection.steps?.length && (
-        <ol class="mt-6 grid gap-4">
-          {subsection.steps.map((item, index) => (
-            <li key={item} class="text-ink-soft flex gap-4 text-base">
-              <span class="border-brand/35 bg-brand/10 text-brand-bright flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold">
-                {index + 1}
-              </span>
-              <Typography as="span" tone="soft">
-                {item}
-              </Typography>
-            </li>
-          ))}
-        </ol>
-      )}
-    </section>
-  ),
-);
+    {section.subsections?.length ? (
+      <div class="mt-9 grid gap-10">
+        {section.subsections.map((subsection) => (
+          <Subsection key={subsection.title} subsection={subsection} />
+        ))}
+      </div>
+    ) : null}
+  </>
+));
 
 export const ProjectSection = component$<{
   section: SectionData;
@@ -77,54 +52,30 @@ export const ProjectSection = component$<{
       </h2>
     </div>
 
-    {section.paragraphs?.map((paragraph) => (
-      <p key={paragraph} class="text-ink-soft mt-5 text-base first:mt-0">
-        {paragraph}
-      </p>
-    ))}
+    {section.mobileMedia ? (
+      <MobileMediaLayout media={section.mobileMedia}>
+        <SectionContent section={section} />
+      </MobileMediaLayout>
+    ) : (
+      <SectionContent section={section} />
+    )}
 
-    {/*  */}
-    {section.bullets?.length ? (
-      <ul class="mt-7 grid gap-3 sm:grid-cols-2">
-        {section.bullets.map((item) => (
-          <li
-            key={item}
-            class="text-ink-soft border-overlay-ink/8 bg-overlay-ink/3 rounded-xl border p-4 text-sm"
-          >
-            <BulletPoint />
-            {item}
-          </li>
-        ))}
-      </ul>
-    ) : null}
-    {/*  */}
-
-    {/* refactor subsections to handle both arrays and single items */}
-    {section.subsections?.length ? (
-      <div class="mt-9 grid gap-10">
-        {section.subsections.map((subsection) => (
-          <Subsection key={subsection.title} subsection={subsection} />
-        ))}
-      </div>
-    ) : null}
-    {/*  */}
-
+    {section.responsiveDiagram && (
+      <ResponsiveDiagram diagram={section.responsiveDiagram} />
+    )}
     <ProjectImages
       images={section.images}
       sizes="(min-width: 1152px) 768px, (min-width: 1024px) calc(100vw - 384px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
     />
-
     <ProjectMediaList videos={section.videos} />
 
-    {/*  */}
-    {section.additionalVideos?.length && (
+    {section.additionalVideos?.length ? (
       <details class="border-overlay-ink/10 mt-8 min-w-0 rounded-xl border p-5">
         <summary class="text-ink cursor-pointer font-semibold">
           More recorded workflows ({section.additionalVideos.length})
         </summary>
         <ProjectMediaList videos={section.additionalVideos} />
       </details>
-    )}
-    {/*  */}
+    ) : null}
   </section>
 ));

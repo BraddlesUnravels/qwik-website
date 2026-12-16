@@ -1,38 +1,3 @@
-<!--
-Sync Impact Report
-
-Version: 1.0.0 (initial constitution for the qwik-website portfolio)
-Prepared and owner-ratified: 2026-12-15
-Basis: owner-directed correction of an incorrectly copied business-website
-constitution (v1.2.0), not an amendment to that separate project's constitution.
-
-Retained: eight core principles, specification-driven development, readable
-and maintainable architecture, accessibility, security, evidence-based
-verification, proportionate documentation, selective standards and delta review.
-
-Changed: project identity and professional portfolio purpose; evidence and
-editorial obligations; repository and deployment isolation; explicit decision
-authority, blocker classification and approval boundaries; readiness versus
-final acceptance; authoritative handling of routine artifact inconsistencies.
-
-Removed: obligations unique to the independent business website, unverified
-business-specific governance document references and the prohibition on
-modifying this portfolio.
-
-Repository synchronization:
-- Replace the incorrectly copied constitution at .specify/memory/constitution.md
-  in the actual qwik-website repository.
-- Check existing instructions, Spec Kit templates, agent standards and approved
-  feature artifacts for actual conflicts; reconcile only what is affected.
-- Preserve approved feature intent, including the portfolio refresh sequence
-  and its verification and release gates. Do not import business-site
-  requirements or evidence.
-- Confirm the live repository identity, toolchain, and supporting document
-  paths. The repository itself was not edited or verified in this review.
-
-Ratification does not grant new feature, merge, publication or release authority.
--->
-
 # qwik-website Portfolio Constitution
 
 This constitution governs the development and operation of Bradley Laskey's
@@ -41,10 +6,13 @@ professional software engineering portfolio, maintained in the
 professional identity, engineering integrity and reliable delivery while
 enabling agents to execute authorised work autonomously.
 
-**Version:** 1.0.0  
-**Status:** Owner-ratified  
-**Ratified:** 2026-12-15  
-**Last amended:** 2026-12-15 (initial ratification)
+**Version:** 2.0.0
+
+**Status:** Owner-ratified
+
+**Ratified:** 2026-12-15
+
+**Last amended:** 2026-12-16
 
 **MUST** and **MUST NOT** denote binding requirements. **SHOULD** denotes the
 default approach, from which a reasoned, proportionately documented departure
@@ -226,10 +194,6 @@ accessibility and reliability, not visual appearance alone.
 - Apply least privilege, validate untrusted input, protect credentials and
   secrets, and preserve existing access controls and invitation or
   authentication boundaries. Do not weaken security for convenience.
-- Review public code, screenshots, logs, diagrams and media for confidential
-  or proprietary material. Collect, retain and expose personal information
-  only for approved purposes; avoid unnecessary collection and leakage in
-  public artifacts or routine diagnostics.
 - Scope to implement locally does not imply scope to publish, push, merge or
   deploy. Changes to production, DNS, infrastructure, permissions,
   owner-controlled branches and destructive operations require explicit owner
@@ -352,6 +316,7 @@ this constitution; no procedural shortcut waives a real requirement.
 | Version | Date       | Status and purpose                                                                                                              |
 | ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | 1.0.0   | 2026-12-15 | Owner-ratified initial portfolio constitution, replacing the incorrectly copied constitution for the separate business website. |
+| 2.0.0   | 2026-12-16 | Owner-ratified removal of the explicit confidentiality review and personal-data handling safeguard from Principle VII.          |
 
 The owner explicitly approved ratification of this corrected portfolio
 constitution as version 1.0.0 on 2026-12-15. The separate business-website
@@ -361,4 +326,4 @@ Ratification establishes binding principles for authorised portfolio work.
 It does not itself grant new feature scope, publication, merge or deployment
 authority.
 
-**Version:** 1.0.0 | **Ratified:** 2026-12-15 | **Last Amended:** 2026-12-15
+**Version:** 2.0.0 | **Ratified:** 2026-12-15 | **Last Amended:** 2026-12-16

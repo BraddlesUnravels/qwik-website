@@ -12,7 +12,7 @@ export default {
   title: "Financial SQL · On-Demand Balances",
   description: `
     I untangled more than 12,000 lines of financial SQL so 
-    customers and staff could get a current balance on demand
+    customers and staff could get a current balance on demand.
   `,
   introduction: `
     A customer checking their lease account balance after a recent transaction would see a stale balance 
@@ -36,9 +36,9 @@ export default {
       description: "Tracing financial rules",
     },
     {
-      label: "Legacy Full batch",
+      label: "Legacy full batch",
       value: "~34 minutes",
-      description: "Updates all lease balaces at once",
+      description: "Updates all lease balances at once",
     },
     {
       label: "On-demand balance",

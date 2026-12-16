@@ -6,6 +6,7 @@ import { ProjectImages } from "../image-list";
 import { OptionalMedia } from "../media-player";
 import { Typography } from "../typography";
 import { SelectedWorkLink } from "../button/selected-work-link";
+import { DesktopMobileImage } from "../project-display/desktop-mobile-image";
 
 type HeaderProps = {
   project: Pick<
@@ -16,6 +17,7 @@ type HeaderProps = {
     | "repoUrl"
     | "metrics"
     | "images"
+    | "imagePair"
     | "videos"
   >;
 };
@@ -35,9 +37,18 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
         <h1 class="font-display text-ink mt-5 text-[clamp(2.25rem,5vw,4rem)] leading-[1.08] font-semibold tracking-[-0.045em] text-balance">
           {project.title}
         </h1>
-        <p class="text-ink-soft mt-6 max-w-4xl text-lg leading-relaxed">
-          {project.introduction}
-        </p>
+        {project.introduction
+          .split(/\r?\n[ \t]*\r?\n+/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean)
+          .map((paragraph, index) => (
+            <p
+              key={index}
+              class="text-ink-soft mt-6 max-w-4xl text-lg leading-relaxed"
+            >
+              {paragraph}
+            </p>
+          ))}
         <Slot name="actions" />
       </div>
 
@@ -45,10 +56,14 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
 
       <OptionalMedia video={project.videos} />
 
-      <ProjectImages
-        images={project.images}
-        sizes="(min-width: 1152px) 1072px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
-      />
+      {project.imagePair ? (
+        <DesktopMobileImage pair={project.imagePair} />
+      ) : (
+        <ProjectImages
+          images={project.images}
+          sizes="(min-width: 1152px) 1072px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+        />
+      )}
     </header>
   );
 });

@@ -1,0 +1,20 @@
+# Independent specification review disposition
+
+**Reviewed:** 2026-12-16. **Verdict:** Approved for static package readiness after corrections and limited independent delta re-review. This record summarises the two review passes; it adds no implementation requirements or authority. Preserve the existing live preflight, owner gates and exact-candidate verification.
+
+| Finding | Severity | Resolution                                                                                                                                                                                                        |
+| ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R01     | High     | Added canonical affected-field inventory and explicit installing/implementing task citations for 42 affected fields.                                                                                              |
+| R02     | High     | Documented exact installed implement/analyze prerequisite helper invocations, read-only analysis, stage hooks and Coordinator-owned implementation hook lifecycle; mutation invalidates stale candidate evidence. |
+| R03     | High     | Replaced blanket readiness with outcome-specific prerequisites; missing runtime/assets/evidence blocks only dependent implementation/checks or acceptance.                                                        |
+| R04     | High     | Private ledger/source drafts/evidence excluded from tracked/public content by default; local private references and explicit scoped staging/inspection required.                                                  |
+| R05     | Medium   | Preserved T001–T038; single primary US tag in story phases only, no foundational/integration tags; clarified paths and independent tests.                                                                         |
+| R06     | Medium   | Documented and test-scoped the special direct About module and separate engineeringApproach metadata, rather than changing the ordinary loader.                                                                   |
+| R07     | Medium   | Clarified ownership transfer for blocked media tasks, later consumption of revised base and partial adoption verification.                                                                                        |
+| R08     | Medium   | Added targeted repository-pinned Prettier formatting/check before CI without reformatting unrelated files.                                                                                                        |
+| R09     | Low      | Corrected historical donor truncation vs complete main description, retain complete copy.                                                                                                                         |
+| R10     | Low      | Removed archive-root README to prevent overwrite; installation guidance lives inside feature quickstart.                                                                                                          |
+
+First review: changes requested; every finding above was addressed. Second review: all ten resolved, no remaining actionable blocker to static package readiness. Optional Markdown formatting polish is handled by the explicit live Prettier task, not claimed as preverified.
+
+Local structural verification: 38 ordered unique tasks, valid story label placement, 42 affected field references in implementing tasks, 21 requirement/criteria IDs mapped, relative file links verified within package. No root repository file collisions. This static review was performed against the media-stripped bundle/main snapshot and supplied project documents; it does not prove execution of installed Spec Kit skills/hooks, full formatting, application build, real media rendering/privacy, CI, new public editorial approvals or live release. Those tasks retain their original gates.

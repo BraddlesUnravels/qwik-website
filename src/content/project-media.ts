@@ -64,7 +64,7 @@ export const projectVideos = {
     title: "Choose leases and inspect balances",
     label: "Desktop",
     width: 1920,
-    height: 1144,
+    height: 1080,
     seconds: 49.8,
     caption:
       "Compare lease balances and budget categories. This recording demonstrates the interface, not calculation speed.",
@@ -78,7 +78,7 @@ export const projectVideos = {
     title: "Choose leases and inspect balances",
     label: "Mobile",
     width: 780,
-    height: 1736,
+    height: 1686,
     seconds: 49.8,
     caption:
       "Inspect the lease balance and budget breakdown on mobile. Synthetic demo data.",
@@ -116,7 +116,7 @@ export const projectVideos = {
     title: "Verify and remove a phone number",
     label: "Desktop",
     width: 1440,
-    height: 1064,
+    height: 1000,
     seconds: 18.3,
     caption:
       "Request a phone-number deletion, complete verification and inspect the updated profile. Synthetic demo data.",
@@ -128,7 +128,7 @@ export const projectVideos = {
     title: "Verify and remove a phone number",
     label: "Mobile",
     width: 390,
-    height: 892,
+    height: 844,
     seconds: 16.6,
     caption:
       "Complete the verification challenge before removing a phone number on mobile. Synthetic demo data.",

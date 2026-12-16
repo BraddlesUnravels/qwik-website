@@ -1,9 +1,8 @@
 # Agent instructions
 
-This repository is `business-website`, the independent software engineering
-business website. It is separate from the employment portfolio. The project
-identity accommodates future business growth; current approved scope and
-public messaging remain authoritative.
+This repository is `qwik-website`, Bradley Laskey's employment portfolio. The
+independent software engineering business website is a separate project and
+out of scope. Preserve the portfolio's approved purpose and scope.
 
 Read the [project constitution](.specify/memory/constitution.md) and follow
 [`.github/copilot-instructions.md`](.github/copilot-instructions.md) for task

@@ -2,6 +2,18 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./support/test";
 
 const leadVideo = "header video";
+const imageName =
+  "Legacy customer portal home screen with its original navigation and vehicle banner.";
+
+const projectImage = (page: Page) =>
+  page.locator("figure").filter({
+    has: page.getByRole("img", { name: imageName, exact: true }),
+  });
+
+const captionLink = (page: Page) =>
+  projectImage(page)
+    .locator("figcaption")
+    .getByRole("link", { name: `Enlarge image: ${imageName}`, exact: true });
 
 const scrollToBottom = (page: Page) =>
   page.evaluate(() =>
@@ -101,14 +113,91 @@ test.describe("Project image viewer", () => {
     await page.goto("/projects/autodash");
   });
 
+  test("should render the AutoDash mobile sign-in and reimbursement screenshots in order", async ({
+    page,
+  }) => {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/projects/autodash");
+      const firstImage = page.getByRole("img", {
+        name: "AutoDash mobile sign-in screen with email and password fields and multi-factor authentication steps.",
+        exact: true,
+      });
+      const sequence = firstImage.locator("xpath=ancestor::ol[1]");
+      const images = sequence.getByRole("img");
+
+      await expect(images).toHaveCount(2);
+      await expect(images.nth(0)).toHaveAttribute(
+        "alt",
+        "AutoDash mobile sign-in screen with email and password fields and multi-factor authentication steps.",
+      );
+      await expect(images.nth(1)).toHaveAttribute(
+        "alt",
+        "AutoDash mobile reimbursement history showing submitted expenses.",
+      );
+      await images.first().scrollIntoViewIfNeeded();
+      await images.last().scrollIntoViewIfNeeded();
+      for (const image of [images.nth(0), images.nth(1)]) {
+        const opener = image.locator("xpath=ancestor::a[1]");
+        const captionLink = image
+          .locator("xpath=ancestor::figure[1]")
+          .locator("figcaption")
+          .getByRole("link");
+        await expect(opener).toHaveRole("link");
+        await expect(opener).toHaveAttribute("href", /.+/);
+        const fullSrc = await opener.getAttribute("href");
+        if (!fullSrc) throw new Error("Expected a full-size image URL");
+        await expect(captionLink).toHaveAttribute("href", fullSrc);
+      }
+      await expect
+        .poll(() =>
+          images.evaluateAll((elements) =>
+            elements.every((element) => {
+              const image = element as HTMLImageElement;
+              return image.complete && image.naturalWidth > 0;
+            }),
+          ),
+        )
+        .toBe(true);
+
+      const bounds = await Promise.all(
+        [images.nth(0), images.nth(1)].map((image) =>
+          image.evaluate((element) => {
+            const { x, y, right, bottom } = element.getBoundingClientRect();
+            return { x, y, right, bottom };
+          }),
+        ),
+      );
+      expect(
+        bounds[0]!.bottom <= bounds[1]!.y || bounds[0]!.right <= bounds[1]!.x,
+      ).toBe(true);
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.documentElement.scrollWidth <=
+              document.documentElement.clientWidth,
+          ),
+        )
+        .toBe(true);
+    }
+  });
+
   test("should keep actual size disabled while loading and expose the ready state", async ({
     page,
   }) => {
-    const fullSizeLink = page
-      .getByRole("link", { name: /^Enlarge image:/ })
-      .first();
-    const fullSrc = await fullSizeLink.getAttribute("href");
+    const figure = projectImage(page);
+    const imageLink = figure
+      .getByRole("link", { name: `Enlarge image: ${imageName}`, exact: true })
+      .filter({
+        has: page.getByRole("img", { name: imageName, exact: true }),
+      });
+    const opener = captionLink(page);
+    await expect(imageLink).toBeVisible();
+    await expect(opener).toBeVisible();
+    const fullSrc = await imageLink.getAttribute("href");
     expect(fullSrc).toBeTruthy();
+    await expect(opener).toHaveAttribute("href", fullSrc!);
     const imageUrl = new URL(fullSrc!, page.url()).href;
     let requestStarted = false;
     let releaseRequest: (() => void) | undefined;
@@ -126,11 +215,10 @@ test.describe("Project image viewer", () => {
     );
 
     try {
-      await page
-        .getByRole("button", { name: /^Enlarge image:/ })
-        .first()
-        .click();
+      await opener.click();
       const dialog = page.getByRole("dialog");
+      await expect(page).toHaveURL(/\/projects\/autodash\/?$/);
+      await expect(dialog).toBeVisible();
       const actualSize = dialog.getByRole("button", {
         name: /^(Actual size|Fit)$/,
       });
@@ -162,10 +250,8 @@ test.describe("Project image viewer", () => {
   test("should show an image error and retry successfully", async ({
     page,
   }) => {
-    const fullSizeLink = page
-      .getByRole("link", { name: /^Enlarge image:/ })
-      .first();
-    const fullSrc = await fullSizeLink.getAttribute("href");
+    const opener = captionLink(page);
+    const fullSrc = await opener.getAttribute("href");
     expect(fullSrc).toBeTruthy();
     const imageUrl = new URL(fullSrc!, page.url()).href;
     let attempts = 0;
@@ -183,10 +269,7 @@ test.describe("Project image viewer", () => {
       },
     );
 
-    await page
-      .getByRole("button", { name: /^Enlarge image:/ })
-      .first()
-      .click();
+    await opener.click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByRole("alert")).toBeVisible();
     await expect(
@@ -204,13 +287,29 @@ test.describe("Project image viewer", () => {
     await expect(dialog.getByRole("alert")).toHaveCount(0);
   });
 
+  test("should restore image opener focus after resize and close", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/projects/autodash");
+
+    const opener = captionLink(page);
+    await opener.focus();
+    await opener.press("Enter");
+
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await dialog.getByRole("button", { name: "Close image preview" }).click();
+
+    await expect(dialog).not.toBeVisible();
+    await expect(opener).toBeFocused();
+  });
+
   test("should let keyboard users scroll an overflowing image caption", async ({
     page,
   }) => {
-    await page
-      .getByRole("button", { name: /^Enlarge image:/ })
-      .first()
-      .click();
+    await captionLink(page).click();
     const dialog = page.getByRole("dialog");
     const caption = dialog.locator('footer[aria-label="Image caption"]');
 

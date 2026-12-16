@@ -1,7 +1,7 @@
 # Feature Specification: Cobalt Slate Gold visual theme — portfolio
 
 **Target**: `qwik-website` (Bradley Laskey portfolio)
-**Status**: Ready for implementation planning/execution on the portfolio; NOT STARTED / NOT VERIFIED.
+**Status**: Completed and verified on the portfolio. The owner-accepted fixed back-to-top obstruction remains documented as an explicit limitation.
 **Branch**: Use the coordinator-selected portfolio launch branch; no historical branch or commit is authoritative.
 **Input**: Previously approved business-site visual reference, included in [references/](references/). Transfer the visual direction only, without its exhibit, business identity, marketing content or fonts. Existing portfolio content and Fira Sans prevail.
 
