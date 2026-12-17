@@ -19,7 +19,7 @@ Reviewed against the media-stripped snapshot on 2026-12-16. This checklist is fo
 
 - [x] Owner authorises local implementation and plan scope; baseline repository identity and branch verified.
 - [x] Confirm feature directory is available; resolve actual Spec Kit selector and reference paths.
-- [x] Verify actual pinned toolchain and dependencies and baseline behaviour; media sources, metadata and public-use scope verified or affected tasks marked pending.
+- [x] Verify the locally available toolchain and dependencies and baseline behaviour; media sources, metadata and public-use scope verified or affected tasks marked pending.
 - [x] Actual donor refs or alternative exact source confirmed; stale guidance reconciled/owner conflict handled.
 - [x] Architect readiness verdict; exact Spec Kit prerequisites/read-only analyze and applicable before/after hooks resolved at correct lifecycle stages; no blocking issue for each dispatched outcome.
 - [x] Editorial decisions D01–D07 resolved or conservatively held for affected work; obtain approval for material public claims where required.

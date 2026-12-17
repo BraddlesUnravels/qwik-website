@@ -50,7 +50,7 @@ command -v bun
 bun --version
 ```
 
-Compare toolchain with actual packageManager (reviewed: bun@1.3.12); use a scoped PATH/executable if different. Do not install/upgrade global binary or change lockfile to obtain green tests. If a pinned runtime or real assets are unavailable, identify the affected check/assignment only; continue authorised independent research, private drafts and safe fixture work where prerequisites allow. No fake baseline or gate success.
+The reviewed baseline used `bun@1.3.12`; that pin was removed by the approved 2026-12-17 refinement. Record `bun --version` and use the locally available executable. Do not install, downgrade or re-pin Bun, or change the lockfile to obtain green tests. If real assets are unavailable, identify the affected check/assignment only; continue authorised independent research, private drafts and safe fixture work where prerequisites allow. No fake baseline or gate success.
 
 After selecting correct runtime, if dependencies not already present, use `bun install --frozen-lockfile` from isolated candidate, subject to normal dependency permissions. Confirm Playwright's installed browsers and existing docs before execution.
 

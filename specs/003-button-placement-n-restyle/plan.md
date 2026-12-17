@@ -8,7 +8,7 @@
 - **Rendering model:** SSR-first components and native HTML controls; Qwik resume boundaries and existing QRL handlers remain intact.
 - **Component model:** fixed native roots, narrow typed props, optional icon/text slots, and dedicated files for genuinely reused action types. No polymorphic or generic variant `Button`.
 - **State and routing:** preserve existing signals, anchors, Link prefetch, download attributes, form actions, dialog behavior and SSR fallbacks.
-- **Toolchain:** the package manifest declares `packageManager: bun@1.3.12`; Bun 1.4.5 is installed in the current environment. Planning proceeds without changing the manifest or dependencies; implementation must reconcile this discrepancy before claiming a pinned-toolchain check.
+- **Toolchain:** at plan creation, the package manifest declared `packageManager: bun@1.3.12` while Bun 1.4.5 was installed; planning did not change the manifest or dependencies. The owner-approved refinement on 2026-12-17 removed that pin. Future runs should use and record the locally available Bun version; no pinned-toolchain check applies.
 - **Verification:** Vitest for focused component/contracts, Playwright against the production build, TSC/lint/format/build, and responsive/keyboard/accessibility checks.
 
 ## Constitution check
@@ -23,7 +23,7 @@
 | VI. Accessibility and performance    | Pass. Native semantics, focus, target size, responsive visibility, reduced motion and 320–1440px behavior are acceptance requirements.             |
 | VII. Security and isolation          | Pass. No route, server action, demo handler, modal code, analytics, DNS or release behavior is changed.                                            |
 
-No constitution gate requires owner clarification. The live post-001/002 baseline and the Bun manifest discrepancy are implementation prerequisites, not permission for scope expansion.
+No constitution gate requires owner clarification. The live post-001/002 baseline remains an implementation prerequisite, not permission for scope expansion. The former Bun manifest discrepancy was resolved by the approved 2026-12-17 refinement; future runs use and record the locally available version.
 
 ## Phase 0 — resolved design decisions
 

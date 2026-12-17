@@ -7,6 +7,12 @@
 
 The approved radial background is required. The prior business-site 200% zoom requirement was removed and is not reinstated here; scoped keyboard, contrast, target-size and reflow checks still apply. Prior test results, waivers and review records are not evidence for this checkout.
 
+**Approved follow-up (2026-12-17):** The site-wide layout refinement supersedes
+the original plan's 1320px shell limit: use a 96rem shell, limit project
+prose to 70ch, and allow landscape screenshots to fill their available content
+area up to 40rem high without upscaling beyond source resolution. This
+follow-up does not reopen or expand the remaining feature scope.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - Recognise a cohesive website (Priority: P1)

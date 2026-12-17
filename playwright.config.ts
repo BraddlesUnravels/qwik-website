@@ -7,7 +7,7 @@ export default defineConfig({
   testMatch: "**/*.pw.ts",
   // Playwright clears its output dir, and test-results/ also holds media-mutations.json.
   outputDir: "playwright-results",
-  workers: 1,
+  workers: 3,
   retries: process.env.CI ? 1 : 0,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {

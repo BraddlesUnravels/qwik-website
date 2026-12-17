@@ -33,6 +33,20 @@
     background-color: var(--color-surface);
   }
 
+  .project-image-frame {
+    width: min(100%, var(--image-max-width));
+  }
+
+  .project-image-frame img {
+    max-height: 40rem;
+  }
+
+  @media (min-width: 1024px) {
+    .project-image-frame {
+      width: min(100%, var(--desktop-image-max-width));
+    }
+  }
+
   .card-bg {
     background: var(--color-surface-card);
   }

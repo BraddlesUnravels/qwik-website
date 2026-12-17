@@ -9,7 +9,10 @@ import { BulletPoint, Subsection } from "../project-display/subsection";
 const SectionContent = component$<{ section: SectionData }>(({ section }) => (
   <>
     {section.paragraphs?.map((paragraph) => (
-      <p key={paragraph} class="text-ink-soft mt-5 text-base first:mt-0">
+      <p
+        key={paragraph}
+        class="text-ink-soft mt-5 max-w-[70ch] text-base first:mt-0"
+      >
         {paragraph}
       </p>
     ))}
@@ -19,7 +22,7 @@ const SectionContent = component$<{ section: SectionData }>(({ section }) => (
         {section.bullets.map((item) => (
           <li
             key={item}
-            class="text-ink-soft border-overlay-ink/8 bg-overlay-ink/3 rounded-xl border p-4 text-sm"
+            class="text-ink-soft border-overlay-ink/8 bg-overlay-ink/3 max-w-[70ch] rounded-xl border p-4 text-sm"
           >
             <BulletPoint />
             {item}
@@ -65,7 +68,7 @@ export const ProjectSection = component$<{
     )}
     <ProjectImages
       images={section.images}
-      sizes="(min-width: 1152px) 768px, (min-width: 1024px) calc(100vw - 384px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+      sizes="(min-width: 1648px) 1120px, (min-width: 1101px) calc(100vw - 416px), (min-width: 1024px) calc(100vw - 376px), (min-width: 771px) calc(100vw - 72px), calc(100vw - 36px)"
     />
     <ProjectMediaList videos={section.videos} />
 

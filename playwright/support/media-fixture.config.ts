@@ -13,7 +13,7 @@ if (!webServer || Array.isArray(webServer)) {
 //    from "../../../playwright/support/media-fixture-data" in autodash.ts.
 // 2. Set `imagePair: mediaFixtureImagePair` and append
 //    `...mediaFixtureSections` to the end of its `sections` array.
-// 3. With Bun 1.3.12 on PATH and port 4177 free, run from the checkout root:
+// 3. With Bun on PATH and port 4177 free, run from the checkout root:
 //    bun run test.e2e -- --config=playwright/support/media-fixture.config.ts
 // The command builds and starts the isolated server. Never commit or publish
 // the temporary project-content insertion.

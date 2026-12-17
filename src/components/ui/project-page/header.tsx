@@ -44,7 +44,7 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
           .map((paragraph, index) => (
             <p
               key={index}
-              class="text-ink-soft mt-6 max-w-4xl text-lg leading-relaxed"
+              class="text-ink-soft mt-6 max-w-[70ch] text-lg leading-relaxed"
             >
               {paragraph}
             </p>
@@ -61,7 +61,7 @@ export const ProjectHeader = component$<HeaderProps>(({ project }) => {
       ) : (
         <ProjectImages
           images={project.images}
-          sizes="(min-width: 1152px) 1072px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+          sizes="(min-width: 1648px) 1424px, (min-width: 1101px) calc(100vw - 112px), (min-width: 771px) calc(100vw - 72px), calc(100vw - 36px)"
         />
       )}
     </header>

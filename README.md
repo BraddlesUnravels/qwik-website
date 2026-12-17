@@ -4,7 +4,7 @@ I built this site to show the systems I’ve worked on, what I changed and how I
 
 ## Run it locally
 
-Install Bun 1.3.12, the version pinned in [package.json](package.json), then run these commands from the repo root.
+Use the locally available Bun version, then run these commands from the repo root.
 
 ```sh
 bun install --frozen-lockfile

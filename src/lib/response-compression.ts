@@ -147,8 +147,19 @@ export async function servePrecompressedAsset(
   request: Request,
   response: Response,
   gzipFile: ReturnType<typeof Bun.file>,
+  identityFile: ReturnType<typeof Bun.file>,
 ): Promise<Response> {
   if (response.status !== 200) return response;
+
+  if (!response.headers.has("content-length")) {
+    const headers = new Headers(response.headers);
+    headers.set("content-length", String((await identityFile.stat()).size));
+    response = new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
 
   const disposeBody = () => void response.body?.cancel().catch(() => {});
 

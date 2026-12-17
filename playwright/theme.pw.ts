@@ -137,8 +137,8 @@ test("should retain mobile gutters and the desktop content width", async ({
   await expect(content).toHaveCSS("padding-right", "18px");
 
   await page.setViewportSize({ width: 1600, height: 900 });
-  await expect(content).toHaveCSS("max-width", "1320px");
-  await expect(content).toHaveCSS("width", "1320px");
+  await expect(content).toHaveCSS("max-width", "1536px");
+  await expect(content).toHaveCSS("width", "1536px");
 });
 
 test("should navigate to selected projects and return to the top", async ({

@@ -39,6 +39,24 @@ const header = {
 };
 
 describe("project media presentation", () => {
+  it("should cap landscape images by source width and 40rem height", async () => {
+    const landscape = { ...image("wide"), w: 1600, h: 900 };
+    const { screen, render } = await createDOM();
+    await render(
+      <ProjectSection
+        index={0}
+        section={{ title: "Landscape", images: [landscape] }}
+      />,
+    );
+
+    const frame = screen.querySelector(".project-image-frame");
+    expect(frame?.getAttribute("style")).toContain(
+      "--image-max-width:min(1600px, 71.11111111111111rem)",
+    );
+    expect(frame?.querySelector("img")?.getAttribute("width")).toBe("1600");
+    expect(frame?.querySelector("img")?.getAttribute("height")).toBe("900");
+  });
+
   it("should split intentional introduction paragraphs and let a pair replace header images", async () => {
     const { screen, render } = await createDOM();
     await render(
@@ -108,6 +126,9 @@ describe("project media presentation", () => {
         img.getAttribute("alt"),
       ),
     ).toEqual(["first alt", "second alt"]);
+    expect(lists[1]!.querySelector("img")?.getAttribute("sizes")).toContain(
+      "(min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 36px)",
+    );
     expect(screen.querySelectorAll("video")).toHaveLength(4);
     expect(screen.querySelector("details summary")?.textContent).toContain(
       "View recording",
@@ -125,6 +146,13 @@ describe("project media presentation", () => {
       ),
     ).toEqual(["/portrait-full.png", "/landscape-full.png"]);
     const picture = screen.querySelector("picture")!;
+    const frame = picture.closest(".project-image-frame");
+    expect(frame?.getAttribute("style")).toContain(
+      "--image-max-width:min(800px, 53.33333333333333rem)",
+    );
+    expect(frame?.getAttribute("style")).toContain(
+      "--desktop-image-max-width:min(800px, 53.33333333333333rem)",
+    );
     expect(picture.querySelector("source")?.getAttribute("media")).toBe(
       "(min-width: 1024px)",
     );

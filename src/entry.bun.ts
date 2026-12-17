@@ -117,7 +117,15 @@ Bun.serve({
       const gzipFile = Bun.file(
         new URL(`./gzip${pathname}.gz`, import.meta.url),
       );
-      return servePrecompressedAsset(request, staticResponse, gzipFile);
+      const identityFile = Bun.file(
+        new URL(`../dist${pathname}`, import.meta.url),
+      );
+      return servePrecompressedAsset(
+        request,
+        staticResponse,
+        gzipFile,
+        identityFile,
+      );
     }
 
     // Server-side render this request with Qwik City
