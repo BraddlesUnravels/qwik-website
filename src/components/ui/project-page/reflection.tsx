@@ -11,7 +11,7 @@ export const ProjectReflection = component$<{ lesson?: string }>(
         >
           Key reflection
         </Typography>
-        <Typography class="font-display mt-4 text-2xl font-medium tracking-tight">
+        <Typography class="font-display mt-4 max-w-[70ch] text-2xl font-medium tracking-tight">
           {lesson}
         </Typography>
       </aside>

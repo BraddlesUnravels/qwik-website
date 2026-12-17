@@ -1,6 +1,6 @@
 # Button verification — pending
 
-Use real checkout with completed 001/002 and safe isolated build output per 001 quickstart. Confirm inventory on live source. Keep existing pinned toolchain and no new dependencies.
+Use the real checkout with completed 001/002 and safe isolated build output per 001 quickstart. Confirm inventory on live source. Use and record the locally available Bun version; do not install, downgrade or re-pin Bun. No new dependencies.
 
 ```sh
 bun run build.types

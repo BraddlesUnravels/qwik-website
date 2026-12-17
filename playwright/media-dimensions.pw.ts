@@ -35,6 +35,7 @@ for (const width of [320, 1440]) {
             element.load();
           });
         }
+
         return {
           declared: [element.width, element.height],
           actual: [element.videoWidth, element.videoHeight],
@@ -52,3 +53,37 @@ for (const width of [320, 1440]) {
     ).toBe(true);
   });
 }
+
+test("should cap the project shell and landscape screenshots at wide viewports", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1800, height: 1000 });
+  await page.goto("/projects/autodash");
+
+  const shellWidth = await page
+    .locator("#content-container")
+    .evaluate((element) => element.getBoundingClientRect().width);
+  expect(shellWidth).toBe(1536);
+
+  const image = page.locator(".project-image-frame img").first();
+  await image.evaluate(async (element) => {
+    if (!(element instanceof HTMLImageElement)) {
+      throw new Error("Expected a project image");
+    }
+    element.loading = "eager";
+    await element.decode();
+  });
+  const dimensions = await image.evaluate((element) => {
+    if (!(element instanceof HTMLImageElement)) {
+      throw new Error("Expected a project image");
+    }
+    return {
+      width: element.clientWidth,
+      height: element.clientHeight,
+      sourceWidth: element.naturalWidth,
+    };
+  });
+
+  expect(dimensions.width).toBeLessThanOrEqual(dimensions.sourceWidth);
+  expect(dimensions.height).toBeLessThanOrEqual(640);
+});

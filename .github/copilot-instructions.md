@@ -1,11 +1,10 @@
 # Agent guidance
 
 This is Bradley Laskey's employment portfolio, a server-rendered Qwik City
-site. Use the pinned Bun toolchain
-(`bun@1.3.12`); confirm the current pin in `package.json`. Do not substitute npm
-commands. The independent software engineering business website is a separate
-project and out of scope. Preserve the portfolio identity and do not expand
-feature scope or introduce speculative architecture for possible future growth.
+site. Use the locally available Bun toolchain. Do not substitute npm commands.
+The independent software engineering business website is a separate project
+and out of scope. Preserve the portfolio identity and do not expand feature
+scope or introduce speculative architecture for possible future growth.
 
 ## Start here
 

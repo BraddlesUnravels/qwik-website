@@ -14,7 +14,7 @@ export const ContentContainer = component$<{ id?: string; className?: string }>(
     <div
       id={id}
       class={[
-        "mx-auto w-full max-w-[1320px] min-w-0 px-[18px] min-[771px]:px-9 min-[1101px]:px-14",
+        "mx-auto w-full max-w-384 min-w-0 px-4.5 min-[771px]:px-9 min-[1101px]:px-14",
         className,
       ]}
     >

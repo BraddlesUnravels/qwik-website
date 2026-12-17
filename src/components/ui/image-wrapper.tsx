@@ -11,12 +11,20 @@ type ImageWrapperProps = {
 const captionLinkClass =
   "text-ink-soft decoration-line-action hover:text-accent hover:decoration-accent focus-visible:outline-accent min-h-11 cursor-pointer whitespace-nowrap underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2";
 
+const imageMaxWidth = (source: ProjectImage) =>
+  `min(${source.w}px, ${(source.w / source.h) * 40}rem)`;
+
 export const ImageWrapper = component$<ImageWrapperProps>(
-  ({ image, desktopImage, sizes = "(min-width: 1152px) 768px, 100vw" }) => {
+  ({
+    image,
+    desktopImage,
+    sizes = "(min-width: 1648px) 1120px, (min-width: 1101px) calc(100vw - 416px), (min-width: 1024px) calc(100vw - 376px), (min-width: 771px) calc(100vw - 72px), calc(100vw - 36px)",
+  }) => {
     const show = useSignal(false);
     const viewerImage = useSignal(image);
     const activeTrigger = useSignal<HTMLElement>();
     const fullSrc = image.fullSrc ?? image.src;
+    const frameStyle = `--image-max-width:${imageMaxWidth(image)};--desktop-image-max-width:${imageMaxWidth(desktopImage ?? image)}`;
 
     const openImage = $((_: Event, element: HTMLElement) => {
       const wide =
@@ -60,7 +68,10 @@ export const ImageWrapper = component$<ImageWrapperProps>(
       <figure class="min-w-0">
         <div class="flex justify-center">
           {desktopImage ? (
-            <div class="relative w-full max-w-full">
+            <div
+              class="project-image-frame relative max-w-full"
+              style={frameStyle}
+            >
               <picture>
                 <source
                   media="(min-width: 1024px)"
@@ -110,10 +121,8 @@ export const ImageWrapper = component$<ImageWrapperProps>(
               aria-label={`Enlarge image: ${image.alt}`}
               preventdefault:click
               onClick$={openImage}
-              style={{
-                width: `min(100%, ${(image.w / image.h) * 32}rem)`,
-              }}
-              class="block max-w-full rounded-xl"
+              style={frameStyle}
+              class="project-image-frame block max-w-full rounded-xl"
             >
               <img
                 src={image.src}
@@ -169,43 +178,3 @@ export const ImageWrapper = component$<ImageWrapperProps>(
     );
   },
 );
-
-/*
-export const ImageWrapper = component$<ImageWrapperProps>(
-  ({ image, sizes = "(min-width: 1152px) 768px, 100vw" }) => (
-    <figure class="min-w-0">
-      <div class="flex justify-center">
-        <img
-          src={image.src}
-          srcset={image.srcset}
-          width={image.w}
-          height={image.h}
-          alt={image.alt}
-          sizes={sizes}
-          loading="lazy"
-          decoding="async"
-          data-tone={image.tone}
-          style={{
-            aspectRatio: `${image.w} / ${image.h}`,
-            width: `min(100%, ${(image.w / image.h) * 32}rem)`,
-          }}
-          class="project-image bg-canvas-soft block h-auto max-w-full rounded-xl border border-overlay-ink/10"
-        />
-      </div>
-
-      <figcaption class="text-ink-muted mt-3 max-w-prose text-sm leading-tight">
-        {image.caption}{" "}
-        <a
-          href={image.src}
-          target="_blank"
-          rel="noreferrer"
-          class="text-ink-soft whitespace-nowrap underline decoration-overlay-ink/25 underline-offset-4 hover:decoration-current"
-          aria-label={`View full-size image: ${image.alt} (opens in a new tab)`}
-        >
-          View full size <span>↗</span>
-        </a>
-      </figcaption>
-    </figure>
-  ),
-);
-*/

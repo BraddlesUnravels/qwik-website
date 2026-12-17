@@ -1,6 +1,7 @@
 import { createDOM } from "@builder.io/qwik/testing";
 import { renderToString } from "@builder.io/qwik/server";
 import { describe, expect, it } from "vitest";
+import { ContentContainer } from "~/components/ui/container";
 import { ProjectPage } from "~/components/ui/project-page/project-page";
 import { ProjectRelatedLinks } from "~/components/ui/project-page/related-links";
 import { ProjectSection } from "~/components/ui/project-page/section";
@@ -87,22 +88,25 @@ describe("ProjectSection", () => {
     }
   });
 
-  it.each(["missing", "empty"])("omits %s optional content", async (mode) => {
-    const { screen, render } = await createDOM();
-    const section: SectionData =
-      mode === "empty"
-        ? {
-            title: "Optional content",
-            paragraphs: [],
-            bullets: [],
-            subsections: [],
-          }
-        : { title: "Optional content" };
-    await render(<ProjectSection section={section} index={0} />);
-    expect(screen.querySelectorAll("ul")).toHaveLength(0);
-    expect(screen.querySelectorAll("ol")).toHaveLength(0);
-    expect(screen.querySelectorAll("h3")).toHaveLength(0);
-  });
+  it.each(["missing", "empty"])(
+    "should omit %s optional content",
+    async (mode) => {
+      const { screen, render } = await createDOM();
+      const section: SectionData =
+        mode === "empty"
+          ? {
+              title: "Optional content",
+              paragraphs: [],
+              bullets: [],
+              subsections: [],
+            }
+          : { title: "Optional content" };
+      await render(<ProjectSection section={section} index={0} />);
+      expect(screen.querySelectorAll("ul")).toHaveLength(0);
+      expect(screen.querySelectorAll("ol")).toHaveLength(0);
+      expect(screen.querySelectorAll("h3")).toHaveLength(0);
+    },
+  );
 
   describe("StatCard", () => {
     it("should render the metric value and description in its definition", async () => {
@@ -152,6 +156,36 @@ describe("ProjectRelatedLinks", () => {
 });
 
 describe("ProjectPage", () => {
+  it("should use the approved shell width and constrain project prose", async () => {
+    const { screen, render } = await createDOM();
+    await render(
+      <ContentContainer id="site-shell">
+        <ProjectPage
+          project={{
+            ...project,
+            introduction: "Project introduction",
+            sections: [
+              {
+                title: "Context",
+                paragraphs: ["Project section prose"],
+              },
+            ],
+          }}
+        />
+      </ContentContainer>,
+    );
+
+    expect(
+      screen.querySelector("#site-shell")?.classList.contains("max-w-384"),
+    ).toBe(true);
+    expect(
+      screen.querySelector("header p")?.classList.contains("max-w-[70ch]"),
+    ).toBe(true);
+    expect(
+      screen.querySelector("section p")?.classList.contains("max-w-[70ch]"),
+    ).toBe(true);
+  });
+
   it("should server-render image metadata and the forwarded action in the header", async () => {
     const { html } = await renderToString(
       <ProjectPage project={project}>
@@ -187,6 +221,11 @@ describe("ProjectPage", () => {
     expect(header?.querySelector("figcaption")?.textContent).toContain(
       leadImage.caption,
     );
+    expect(
+      header
+        ?.querySelector("figure .project-image-frame")
+        ?.getAttribute("style"),
+    ).toContain("min(1200px, 80rem)");
     expect(header?.querySelector("figure a")?.getAttribute("href")).toBe(
       leadImage.src,
     );

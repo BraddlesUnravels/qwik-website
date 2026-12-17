@@ -14,7 +14,7 @@ Use `main` as the sole implementation baseline. Implement a small backward-compa
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Project            | Qwik/Qwik City portfolio; package name `qwik-website`, version 0.9.0 at reviewed main                                                            |
 | Language/framework | strict TypeScript 5.9, Qwik/City 1.20.0, Tailwind 4                                                                                              |
-| Toolchain          | manifest `packageManager: bun@1.3.12`; confirm live pin and executable in every run; no global changes or upgrade                                |
+| Toolchain          | Historical Bun 1.3.12 pin removed 2026-12-17. Use and record local Bun; do not install, downgrade or re-pin.                                     |
 | Rendering          | SSR-first Qwik, static typed content through route loader, native anchor/forms/actions, existing image modal and video lifecycle                 |
 | Storage            | source TypeScript modules and checked-in media; no database/service change                                                                       |
 | Testing            | Vitest, Playwright Chromium against built Bun server, existing scripts; review actual `package.json`, `docs/testing.md`, Playwright config       |
@@ -37,7 +37,18 @@ Authority: the plan was originally checked against the owner-ratified portfolio 
 | VII Isolation      | Work in a dedicated local candidate from verified main. Read-only old refs; no push, merge, release or destructive operation. Use test demo config and verified project media.                                                                                 |
 | VIII Verification  | Behavioural tests, focused checks, independent exact-SHA review, full integrated `bun run ci`, actual owner sign-off and limitations.                                                                                                                          |
 
-**Preflight discrepancy:** in the review bundle, `AGENTS.md` and `.github/copilot-instructions.md` incorrectly describe business-website, reference nonexistent business governance and cite Bun 1.4.5 despite the manifest pin of 1.3.12. The constitution and package/README establish the portfolio identity. Check live versions and reconcile only stale portfolio identity, relevant authoritative docs paths and actual pin if straightforward under constitution III/V/VII; record change and preserve general agent workflow. If live authoritative information differs or scope is unclear, ask owner before affected work. Do not overwrite agent definitions, constitution, standards, feature 001–003 artifacts or Spec Kit tooling wholesale. This is a prerequisite for safe dispatch, not a separate systems redesign.
+**Preflight discrepancy (historical; resolved 2026-12-17):** the reviewed
+bundle's `AGENTS.md` and `.github/copilot-instructions.md` incorrectly
+described the business website, referenced nonexistent business governance and
+cited Bun 1.4.5 despite the then-current 1.3.12 manifest pin. The constitution
+and package/README established the portfolio identity. The approved refinement
+has since removed the Bun pin; record and use the locally available version,
+and do not restore a pin. Continue to reconcile only confirmed stale portfolio
+identity and authoritative documentation paths under constitution III/V/VII.
+If live authoritative information differs or scope is unclear, ask the owner
+before affected work. Do not overwrite agent definitions, constitution,
+standards, feature 001–003 artifacts or Spec Kit tooling wholesale. This is a
+prerequisite for safe dispatch, not a separate systems redesign.
 
 No constitutional exception is proposed. The owner-directed CRM caveat is local acceptance only; publication remains separately controlled. Additional media selection/adoption is owner-deferred, while existing media and optional renderer behavior remain unchanged.
 

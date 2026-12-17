@@ -1,6 +1,6 @@
 # Verification — Cobalt Slate Gold (pending)
 
-Use the real portfolio checkout and actual assets. Check branch/HEAD, reference archive+HTML SHA256 from plan, existing output directories (`dist/`, `server/`, `tsconfig.tsbuildinfo`, `playwright-results/`, `playwright-report/`, `test-results/`) before taking ownership. Save evidence outside cleared outputs. Do not start concurrent builds. Use Bun 1.3.12 as archived (reconfirm live manifest), install frozen lockfile only when required.
+Use the real portfolio checkout and actual assets. Check branch/HEAD, reference archive+HTML SHA256 from plan, existing output directories (`dist/`, `server/`, `tsconfig.tsbuildinfo`, `playwright-results/`, `playwright-report/`, `test-results/`) before taking ownership. Save evidence outside cleared outputs. Do not start concurrent builds. Use the locally available Bun version and record `bun --version`; do not install, downgrade or re-pin Bun. Install the frozen lockfile only when required.
 
 ## Shared baseline and candidate checks
 

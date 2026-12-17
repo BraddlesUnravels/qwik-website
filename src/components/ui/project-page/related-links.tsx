@@ -9,7 +9,7 @@ const fallback = [{ label: "View all projects", href: "/#selected-projects" }];
 export const ProjectRelatedLinks = component$<{
   links: Project["related"];
 }>(({ links }) => (
-  <footer class="bg-canvas-soft/70 border-overlay-ink/8 border-t">
+  <footer class="border-overlay-ink/8 border-t">
     <div class="mx-auto w-full px-5 py-16 sm:px-8 lg:px-10">
       <Typography
         tone="brand-bright"
